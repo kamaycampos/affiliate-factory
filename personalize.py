@@ -57,7 +57,7 @@ def main():
     if not repo or "/" not in repo:
         sys.exit("Could not tell your repository's name. Run: python3 personalize.py --repo YOURNAME/YOURREPO")
     owner, name = repo.split("/", 1)
-    pages = f"{owner.lower()}.github.io/{name}"
+    pages = os.environ.get("PAGES_HOST") or f"{owner.lower()}.github.io/{name}"
     changed = 0
     for base, dirs, files in os.walk(HERE):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]

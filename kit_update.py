@@ -34,7 +34,7 @@ CLOUD = "--cloud" in sys.argv
 
 # What belongs to the member. An update never replaces any of it.
 MINE = re.compile(r"^(my_brand/|state/|docs/|factory/plans/|factory/reports/"
-                  r"|factory/source_plan\.json$|factory/kt_series\.json$|factory/MASTERY\.md$)")
+                  r"|factory/source_plan\.json$|factory/kt_series\.json$|factory/MASTERY\.md$|hq\.json$)")
 WORKFLOWS = ".github/workflows/"
 # personalize.py writes the member's repo name over these two strings in every file,
 # this one included, so they are spelled in two halves here.
@@ -82,7 +82,7 @@ def main():
     new_sha = git("rev-parse", "FETCH_HEAD").stdout.strip()
     new_kit = json.loads(git("show", f"{new_sha}:KIT.json").stdout)
     owner, name = repo.split("/", 1)
-    pages = f"{owner.lower()}.github.io/{name}"
+    pages = os.environ.get("PAGES_HOST") or f"{owner.lower()}.github.io/{name}"
     files = [f for f in git("ls-tree", "-r", "--name-only", new_sha).stdout.splitlines() if f and not MINE.match(f)]
     behind = ver(new_kit["version"]) > ver(kit["version"])
     same = ver(new_kit["version"]) == ver(kit["version"])

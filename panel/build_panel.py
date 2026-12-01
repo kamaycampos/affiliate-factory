@@ -26,6 +26,9 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 REPO = os.environ.get("GITHUB_REPOSITORY") or "YOUR-GITHUB-NAME/YOUR-REPO"
+import sys  # noqa: E402
+sys.path.insert(0, ROOT)
+import hq_link  # noqa: E402
 
 
 def load(rel, default):
@@ -122,7 +125,7 @@ def clip_rows():
                      if ig.get("ig_reels_avg_watch_time") else None,
             "source": {"id": sid, "title": pretty(ep.get("title") or sid), "url": ep.get("url", ""),
                        "in": s.get("in"), "out": s.get("out")},
-            "media": f"https://github.com/{REPO}/releases/download/media/{f.replace('/', '--')}",
+            "media": hq_link.store_url(REPO, "media", f.replace('/', '--')),
         })
     return rows
 
@@ -181,6 +184,18 @@ def _when(t):
         return 0
 
 
+def hq_issues():
+    if not hq_link.on_hq():
+        return None
+    import subprocess
+    try:
+        r = subprocess.run(["gh", "issue", "list", "--state", "open", "--json", "title"],
+                           capture_output=True, text=True, timeout=30)
+        return [{"title": i["title"]} for i in json.loads(r.stdout or "[]")]
+    except Exception:
+        return None
+
+
 def build():
     os.makedirs(DOCS, exist_ok=True)
     board = os.path.join(DOCS, "index.html")
@@ -189,6 +204,8 @@ def build():
     rows = clip_rows()
     data = {
         "repo": REPO,
+        # Factory HQ: the alarms live on our server, so they are written into the page.
+        "issues": hq_issues(),
         "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "kit": load("KIT.json", {}),
         # The factory's clock and switches, so the page can say "posting is off" instead of

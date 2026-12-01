@@ -10,7 +10,9 @@ import json, os, re, subprocess, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 LANE = os.path.exists(os.path.join(ROOT, "my_brand", "lane.json"))   # a brand with its own lane (WB)
-BASE = "https://github.com/YOUR-GITHUB-NAME/YOUR-REPO/releases/download/sources/"
+sys.path.insert(0, ROOT)
+import hq_link                                                    # noqa: E402
+BASE = hq_link.store_base("YOUR-GITHUB-NAME/YOUR-REPO") + "/sources/"
 MAX = int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 4
 # WHOSE MACHINE IS THIS RUN FOR. Two accounts, two lists, two sets of plans, and
 # a source is never allowed to serve both (factory/pipeline/kt_fence.py).

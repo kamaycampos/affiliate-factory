@@ -192,7 +192,8 @@ def main():
         # READ IT BACK. An upload that returns 0 and a URL that 404s is the
         # exact shape of failure this project keeps paying for, and here it
         # would mean a scheduled clip whose media cannot be fetched.
-        url = f"https://github.com/{REPO}/releases/download/{TAG}/{asset}"
+        import hq_link
+        url = hq_link.store_url(REPO, TAG, asset)
         chk = subprocess.run(["curl", "-sIL", "-o", "/dev/null",
                               "-w", "%{http_code}", url],
                              capture_output=True, text=True)

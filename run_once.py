@@ -74,7 +74,8 @@ def _repo():
 
 def posted_log():
     import urllib.request
-    url = f"https://github.com/{_repo()}/releases/download/state/{LOG_ASSET}"
+    import hq_link
+    url = hq_link.store_url(_repo(), "state", LOG_ASSET)
     try:
         body = urllib.request.urlopen(url, timeout=30).read().decode()
     except Exception as e:
@@ -95,7 +96,8 @@ def posted_log_add(rel, when):
         return
     known[rel] = when
     body = "\n".join(f"{f}|{t}" for f, t in sorted(known.items())) + "\n"
-    path = os.path.join("/tmp", LOG_ASSET)
+    import tempfile
+    path = os.path.join(tempfile.gettempdir(), LOG_ASSET)
     open(path, "w").write(body)
     r = subprocess.run(["gh", "release", "upload", "state", path, "--clobber", "-R", _repo()],
                        capture_output=True, text=True)
@@ -129,8 +131,8 @@ def main():
     tag = os.environ.get("MEDIA_TAG", "media")
 
     def media_url(rel):
-        return (f"https://github.com/{owner}/releases/download/{tag}/"
-                + rel.replace("/", "--"))
+        import hq_link
+        return hq_link.store_url(owner, tag, rel.replace("/", "--"))
     engine.media_url = media_url
     _CTX[:] = [engine, poster, media_url]           # trials.py runs after the posting pass
 

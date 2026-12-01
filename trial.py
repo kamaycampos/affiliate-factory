@@ -56,8 +56,8 @@ def main():
     tag = os.environ.get("MEDIA_TAG", "media")
 
     def media_url(rel):
-        return (f"https://github.com/{owner}/releases/download/{tag}/"
-                + rel.replace("/", "--"))
+        import hq_link
+        return hq_link.store_url(owner, tag, rel.replace("/", "--"))
 
     # The variants live in the release beside every other clip. The index is
     # committed by kt_variants.py at render time, because a release has no

@@ -25,7 +25,9 @@ DRY = "--dry" in sys.argv
 sys.path.insert(0, os.path.expanduser("~/Kamay"))
 import kt_render as R                                             # noqa: E402
 
-url_for = lambda rel: f"https://github.com/{REPO}/releases/download/{TAG}/" + rel.replace("/", "--")
+sys.path.insert(0, ROOT)
+import hq_link                                                    # noqa: E402
+url_for = lambda rel: hq_link.store_url(REPO, TAG, rel.replace("/", "--"))
 
 
 def have(rel, tries=1):

@@ -437,8 +437,8 @@ async function updatesWire() {
     if (newerOut && u.changes) document.getElementById('changes').innerHTML = `<h3>What's new in ${esc(u.version)}</h3><ul>${u.changes.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">Nothing to do. Want it this minute? Type <b>update</b> in your Claude.</p>`;
   } catch { up.textContent = 'could not check right now'; up.className = 'chip'; }
   try {
-    const r = await fetch(`https://api.github.com/repos/${R}/issues?state=open&per_page=20`);
-    const a = (await r.json()).filter(i => !i.pull_request);
+    const a = Array.isArray(D.issues) ? D.issues
+      : (await (await fetch(`https://api.github.com/repos/${R}/issues?state=open&per_page=20`)).json()).filter(i => !i.pull_request);
     const issEl = document.getElementById('iss'); if (issEl) issEl.textContent = a.length ? `${a.length} open: ${a.slice(0,2).map(i => i.title).join(' · ')}` : 'none open';
   } catch { const e = document.getElementById('iss'); if (e) e.textContent = 'could not check right now'; }
 }

@@ -35,7 +35,9 @@ if not m:
     sys.exit("  Could not tell this repository's name from git.")
 OWNER, NAME = m.group(1), m.group(2)
 REPO = f"{OWNER}/{NAME}"
-REDIRECT = f"https://{OWNER.lower()}.github.io/{NAME}/"
+sys.path.insert(0, HERE)
+import hq_link  # noqa: E402
+REDIRECT = hq_link.panel_url(REPO)
 
 print(f"\n  TikTok inbox for {REPO}. Redirect URI to register in the Sandbox: {REDIRECT}")
 _args = [a for a in sys.argv[1:] if not a.startswith("--")]
