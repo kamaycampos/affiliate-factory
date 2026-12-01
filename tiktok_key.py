@@ -88,7 +88,7 @@ if not r.get("refresh_token"):
 if "video.upload" not in (r.get("scope") or ""):
     sys.exit("  TikTok did not grant video.upload: add Content Posting API to the Sandbox and re-run.")
 for k, v in (("TT_CLIENT_KEY", CK), ("TT_CLIENT_SECRET", CS), ("TT_REFRESH_TOKEN", r["refresh_token"])):
-    subprocess.run(["gh", "secret", "set", k, "-R", REPO], input=v.encode(), check=True)
+    subprocess.run([hq_link.gh(), "secret", "set", k, "-R", REPO], input=v.encode(), check=True)
 u = urllib.request.Request("https://open.tiktokapis.com/v2/user/info/?fields=display_name,username",
                            headers={"Authorization": "Bearer " + r["access_token"]})
 who = json.loads(urllib.request.urlopen(u, timeout=30).read()).get("data", {}).get("user", {})

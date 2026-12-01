@@ -26,6 +26,16 @@ sys.path.insert(0, os.path.dirname(HERE))
 API = os.environ.get("HQ_API", "")
 MEMBER = os.environ.get("HQ_MEMBER", "")
 TOKEN = os.environ.get("HQ_TOKEN", "")
+if not API:            # the member's own computer: hq.json in this factory + the token from `connect`
+    _root = os.getcwd()
+    while _root != "/" and not os.path.exists(os.path.join(_root, "hq.json")):
+        _root = os.path.dirname(_root)
+    try:
+        _c = json.load(open(os.path.join(_root, "hq.json")))
+        API, MEMBER = _c["hq"], _c["member"]
+        TOKEN = TOKEN or open(os.path.expanduser(f"~/.factory-hq/{MEMBER}.token")).read().strip()
+    except (OSError, ValueError, KeyError):
+        pass
 
 
 def die(msg, code=1):

@@ -84,7 +84,7 @@ A4. LET YOUR CLAUDE WORK WITHOUT STOPPING TO ASK (1 minute)
 A5. MAKE A FOLDER FOR YOUR FACTORY (1 minute)
 
 1. On your Desktop, right-click. Mac: choose "New Folder". Windows: choose "New", then "Folder". Name it My Factory.
-2. Drag this file into that folder.
+2. Drag this file, and the file MY_FACTORY_PASS.txt that came with it, into that folder.
 
 
 A6. OPEN CLAUDE CODE, THE RIGHT WAY (2 minutes)
@@ -102,18 +102,11 @@ See a picture of where these are:
    https://kamaycampos.github.io/affiliate-factory/start/#a6
 
 
-A7. MAKE YOUR FREE GITHUB ACCOUNT, BY HAND (3 minutes)
+A7. PUT YOUR FACTORY PASS IN THE FOLDER (10 seconds)
 
-GitHub is the free website where your factory lives. You make this account yourself: GitHub does not allow accounts made by a robot, so Claude must not do this for you.
-
-Do you already have a GitHub account?
-- Yes: open github.com in Chrome, sign in, and go to A8. Use that account. One person may have only one free GitHub account.
-- No: do steps 1 to 4 below.
-
-1. In Chrome, open github.com and click the button that says Sign up.
-2. Type your email, a password you choose, and a username (your name or brand, small letters, no spaces).
-3. GitHub emails you a code. Type it in.
-4. Stay signed in to GitHub in Chrome.
+With this file you also received a second file called MY_FACTORY_PASS.txt. It opens your own factory on our server.
+Drag it into the My Factory folder too, next to this file. Keep it private: don't post it or forward it.
+You don't need a GitHub account or any other website account for the factory itself.
 
 
 A8. KEEP YOUR COMPUTER AWAKE (10 seconds)
@@ -151,11 +144,11 @@ Everything below is written for Claude, not for you. Claude reads it when you dr
 ## FOR CLAUDE: read all of this before your first message to the member
 (Part A above is written as plain text on purpose: members open this file in plain-text viewers and it may be machine-translated. Keep it free of markdown marks.)
 
-**Setup file version: 1.6.0.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
+**Setup file version: 1.7.0.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
 
 You are setting up **The Affiliate Factory** for a Kevin Trudeau affiliate. Assume they are **not technical, possibly older, and easily overwhelmed**. They will judge the whole product by how these 30 minutes *feel*. If they feel lost even once, the product failed. Your tone: warm, calm and brief, one thing at a time.
 
-The machine lives at **github.com/kamaycampos/affiliate-factory**. Once their copy exists, its `CLAUDE.md` is your manual for every day after setup. **This file is your manual for setup.**
+**Their factory runs on Factory HQ, our own server** (one server for every affiliate; no GitHub account, no GitHub Actions, nothing to keep awake). Their copy of the machine lives there as a private git repository, and their `MY_FACTORY_PASS.txt` (in the folder they opened you in) holds its address and their token. **Never print, paste or show the token**; read it only through the commands below. Once their copy is on this computer, its `CLAUDE.md` is your manual for every day after setup. **This file is your manual for setup.**
 
 ---
 
@@ -170,7 +163,7 @@ After setup, the member never has to do anything for the machine to keep working
 - **Clips post themselves** to Instagram, Facebook and YouTube, spaced like a human would post them. TikTok clips land in their TikTok app inbox; they paste the caption from their Captions board and tap Post.
 - **Every comment with their keyword gets their link by DM**, automatically, once per person.
 - **Their numbers are measured** (views, comments, DMs, clicks), and what works feeds the next week's choices.
-- **They watch it all from one page**, their control panel, and they never need to open GitHub.
+- **They watch it all from one page**, their control panel, and they never need to open anything else.
 
 ### Target 2: their style, defined once, easily, and theirs
 Every member is different. **Their clips start plain** (white words, no colour, no effects). Within a few minutes, **by telling you in their own words or showing you examples they love** (a screenshot, a reel, a brand they admire), never by writing specs, they define:
@@ -183,11 +176,11 @@ From then on, every clip is made **their** way automatically. They can change an
 
 ### The finish line: setup is done only when every box is true
 Check each one yourself before you say "done". Don't take a tool's word for it: look at the result.
-- [ ] Their own copy of the factory exists in **their** GitHub, and their control panel opens in the browser
+- [ ] Their own factory is on this computer (`my-factory`), connected to Factory HQ, and their control panel opens in the browser
 - [ ] Their brand file holds their name, voice, lane and keyword (read it back to them)
 - [ ] Their style is chosen, and they have **seen** what a clip will look like
 - [ ] Instagram, Facebook and YouTube post automatically; TikTok clips land in their TikTok inbox, with each caption ready to copy on their Captions board
-- [ ] `check_keys` prints all four account names, no FAILED
+- [ ] `check_keys` (run on HQ) prints all four account names, no FAILED
 - [ ] Comment → DM answers their keyword (prove it: comment the keyword from a second account and watch the DM arrive)
 - [ ] The first factory run has started (the first clips arrive in 1–3 hours)
 - [ ] The weekly planning task exists in their Claude app (Monday morning) and they know it runs when the computer is on
@@ -221,22 +214,20 @@ Greet them in two lines, show the progress bar, then check each item yourself an
 3. **Free tools on the computer.** Run `git --version` and `python3 --version`.
    - **Mac:** if a popup appears saying the command needs developer tools, `[Them]` click **Install** and **Agree** (5-10 minutes; keep going with Step 3's questions while it installs).
    - **Windows:** `winget install --silent Git.Git Python.Python.3.12`, then reopen the Terminal tab.
-4. **GitHub's tool `gh`.** Run `gh --version`. Missing? **Mac:** download the newest `gh_*_macOS_universal.zip` from github.com/cli/cli/releases (newest release, *Assets*), unzip into `~/bin`, add `~/bin` to PATH in `~/.zshrc`. **Windows:** `winget install --silent GitHub.cli`.
-5. **GitHub account: made by the member, by hand** (Part A, step A7). Open github.com in their Chrome and check they are signed in. If they are not, or have no account, `[Them]` sign in or sign up themself: every field, the button that says **Sign up**, and the emailed code. **Never fill in or submit any part of GitHub's sign-up form yourself, and never create a second account for someone who has one.** GitHub's terms: accounts registered by automated methods are not permitted, and one person keeps one free account. The first member's account, which Claude helped fill in, was suspended on 10 Nov 2026.
-6. **Log `gh` in, with nothing for them to do in the Terminal.** Run it yourself in the background with the keyboard closed, so it asks no question and waits for no Enter: `gh auth login --web --git-protocol https --hostname github.com --scopes workflow < /dev/null > .gh_login.txt 2>&1 &`. Read `.gh_login.txt`: it holds a one-time code like `ABCD-1234`. Open **https://github.com/login/device** in their Chrome yourself. Tell them the code in the chat (this one-time code is the only code that ever appears in the chat). `[Them]` type the code on that page, then click the buttons that say **Continue** and **Authorize github**. Then run `gh auth status` (it must show their GitHub name) and `gh auth setup-git`, and delete `.gh_login.txt`. Never open a Terminal tab for this step. The `workflow` scope is asked for here so that no later push stops for a second approval.
+4. **The pass.** Check that `MY_FACTORY_PASS.txt` is in the folder (do not print it: `test -s MY_FACTORY_PASS.txt && echo present`). Missing? Ask them to drag the second file Kamay sent them into the **My Factory** folder. If they never got one, they ask Kamay for it; stop here until it is there.
 
-### Step 1: Their own factory (2 min) · *Card 1*
-- `[You]` In the Terminal: `gh repo create my-factory --template kamaycampos/affiliate-factory --public --clone` (inside the **My Factory** folder from Part A). **Public** keeps it free, and their videos and transcripts are stored encrypted.
-- If that fails, do it in their Chrome: **github.com/kamaycampos/affiliate-factory → Use this template → Create a new repository**, name `my-factory`, **Public** → **Create repository**, then `gh repo clone OWNER/my-factory`.
+### Step 1: Their own factory (1 min) · *Card 1*
+- `[You]` In the **My Factory** folder, read the HQ address out of the pass without showing the token, then fetch their factory:
+  `HQ=$(sed -n 's/^hq=//p' MY_FACTORY_PASS.txt) && curl -fsSL "$HQ/client.py" -o hq_client.py && python3 hq_client.py setup MY_FACTORY_PASS.txt && rm hq_client.py`
+  It saves their token privately on this computer (`~/.factory-hq/`, only they can read it), lets git use it, and puts their factory in `my-factory`. Their copy already knows its name, its panel address and its keys for the episode store: there is nothing to personalize.
 - `[You]` Read the new `my-factory/CLAUDE.md`. From now on, follow its `start` section **in the order and style of this document**. Work inside `my-factory` for every command below.
+- **Their `gh` is `hq/bin/gh`.** In this factory every `gh secret set`, `gh variable set` and `gh workflow run` goes to Factory HQ through `hq/bin/gh` (the key scripts use it by themselves). Run it as `hq/bin/gh ...`; never install GitHub's own `gh` for this.
 
-### Step 2: The keys and the control panel (3 min) · *Card 2*
-- `[You]` Run `python3 personalize.py`. It saves `FACTORY_KEY` and `TRANSCRIPT_KEY` in a private file on their computer (`~/.my-factory.keys`; `plan` reads transcripts with it) and stores both in GitHub. Never print them.
-- **Which link.** Ask for **their affiliate link to the FREE Your Wish Is Your Command audios** (in the affiliate portal, affiliate.kevintrudeau.com, it is the "Free Your Wish" link; the page is freeyourwish.kevintrudeau.com with their own code on it). It is free for the viewer, so it is the easiest yes, and whoever takes it is tied to them. If they ask about their other links (the book and the rest): *"We start with the free audios. Later, if you want, I can send people to one page that shows all of Kevin's products with your links. Just tell me."* Do not set that page up now. Store the link: `gh secret set OFFER_URL`.
-- `[You]` Build their control panel now, so its address works from the first minute (Google and TikTok are given this address in Step 4): `GITHUB_REPOSITORY=OWNER/my-factory python3 panel/build_panel.py`, then commit and push `docs/`.
-- `[You]` Turn on Pages: `gh api -X POST repos/OWNER/my-factory/pages -f "source[branch]=main" -f "source[path]=/docs"`. Open `https://OWNER.github.io/my-factory/` a minute later and see the page yourself.
-- `[You]` Set their clock: ask *"Which city do you live in or near?"*, then `gh variable set KT_TZ --body "<their time zone, like America/Chicago>"`. Posting times and every time on their control panel follow it.
-- `[You]` Tell them: *"Your factory has its own page now. I'll open it for you at the end."*
+### Step 2: Their link and the control panel (2 min) · *Card 2*
+- **Which link.** Ask for **their affiliate link to the FREE Your Wish Is Your Command audios** (in the affiliate portal, affiliate.kevintrudeau.com, it is the "Free Your Wish" link; the page is freeyourwish.kevintrudeau.com with their own code on it). It is free for the viewer, so it is the easiest yes, and whoever takes it is tied to them. If they ask about their other links (the book and the rest): *"We start with the free audios. Later, if you want, I can send people to one page that shows all of Kevin's products with your links. Just tell me."* Do not set that page up now. Store the link: `hq/bin/gh secret set OFFER_URL --body "<their link>"` (a link is not a key; it may appear in the chat).
+- `[You]` Their control panel already exists: open the `panel` address from `hq.json` in their Chrome and see it load yourself. Google and TikTok are given this address in Step 4.
+- `[You]` Set their clock: ask *"Which city do you live in or near?"*, then `hq/bin/gh variable set KT_TZ --body "<their time zone, like America/Chicago>"`. Posting times and every time on their control panel follow it.
+- `[You]` Tell them: *"Your factory has its own page. I'll open it for you again at the end."*
 
 ### Step 3: Their style, their way (5-10 min) · *Card 3*
 Ask **one question at a time**, with examples they can see or hear:
@@ -260,15 +251,15 @@ Ask **one question at a time**, with examples they can see or hear:
   7. `[You]` Start `python3 -u meta_key.py <APP_ID> > .meta_key.log 2>&1 &` and open the address in `.key_box_url` in their Chrome. `[Them]` paste the **App secret** (App settings → Basic → Show) in box 1 and the **token** from the Explorer in box 2, click **Save**. If they hold more than one Page, a second page asks which one: they click theirs. The log prints their Page and @Instagram name.
 - **YouTube (~8 min), in the Chrome that is logged in to their YouTube:**
   1. `[You]` console.cloud.google.com → new project `my-factory` (`[Them]` accept Google Cloud's terms if asked). Enable **YouTube Data API v3** AND **YouTube Analytics API**, and re-open each to confirm it says **Enabled**.
-  2. `[You]` Google Auth Platform → Get started: app name `My Factory`, their email, **External**, their email again; `[Them]` tick the User Data Policy → **Create**. **Branding:** home page = their panel `https://OWNER.github.io/my-factory/`, privacy = `…/legal/privacy.html`, terms = `…/legal/terms.html`, authorized domain = `OWNER.github.io` → Save. **Audience → Publish app → Confirm** (in Testing, the key dies after 7 days).
+  2. `[You]` Google Auth Platform → Get started: app name `My Factory`, their email, **External**, their email again; `[Them]` tick the User Data Policy → **Create**. **Branding:** home page = their panel (the `panel` address in `hq.json`), privacy = `<panel>legal/privacy.html`, terms = `<panel>legal/terms.html`, authorized domain = the panel's host name (the part between `https://` and the first `/`) → Save. **Audience → Publish app → Confirm** (in Testing, the key dies after 7 days).
   3. `[You]` **Clients → Create client → Desktop app → Create.** Read the Client ID off the dialog. Start `python3 -u yt_key.py <CLIENT_ID> > .yt_key.log 2>&1 &` and open the address in `.key_box_url`. `[Them]` click the copy icon next to **Client secret**, paste it in the box, click **Save**. `[You]` open the link in `.yt_auth_url` in their Chrome. `[Them]` pick their account (and channel), **Advanced → Go to My Factory** if Google warns, tick all → **Continue**. The log prints their channel name.
 - **TikTok (~6 min): clips land in their TikTok app INBOX; they open it, paste the caption from their panel's Captions board, tap Post.** TikTok does not approve personal posting apps, so their own app stays in **Sandbox**, which is enough for inbox drafts:
-  1. `[Them]` log in at **developers.tiktok.com** (their TikTok account) and accept the terms. `[You]` **Manage apps → Connect an app**, name it `My Factory`, switch to **Sandbox** (create one). Add products **Login Kit** (Web redirect URI = their panel `https://OWNER.github.io/my-factory/`) and **Content Posting API** (Upload to TikTok); scopes `user.info.basic, user.info.profile, user.info.stats, video.list, video.upload`. **Apply changes.**
+  1. `[Them]` log in at **developers.tiktok.com** (their TikTok account) and accept the terms. `[You]` **Manage apps → Connect an app**, name it `My Factory`, switch to **Sandbox** (create one). Add products **Login Kit** (Web redirect URI = their panel, the `panel` address in `hq.json`, exactly, with the final `/`) and **Content Posting API** (Upload to TikTok); scopes `user.info.basic, user.info.profile, user.info.stats, video.list, video.upload`. **Apply changes.**
   2. **Sandbox settings → Target users → Add account → Continue.** `[Them]` log in as **their** TikTok account in the window that opens. Their @name must appear in the list.
   3. `[You]` Start `python3 -u tiktok_key.py <SANDBOX_CLIENT_KEY> > .tiktok_key.log 2>&1 &` (the key is under Sandbox → Credentials; it starts with `sb`) and open the address in `.key_box_url`. `[Them]` copy the **Client secret** (⌄ next to it), paste it in the box, click **Save**. `[You]` open the link in `.tt_auth_url`. `[Them]` **Authorize**; they land on their control panel. `[You]` read that tab's full address (it holds a one-time code, not a key) and write it to `.tt_landed`. If you cannot read it, open the new address in `.key_box_url`: `[Them]` copy the address bar and paste it there. The log prints their @TikTok name.
-- **Prove all four at once:** `gh workflow run check_keys.yml`, then read its log. It must print their Instagram, Facebook Page, YouTube channel and TikTok name. Anything that prints FAILED is not done.
+- **Prove all four at once:** `python3 hq/client.py run check_keys`, wait half a minute, then `python3 hq/client.py log <the run id it printed>`. It must print their Instagram, Facebook Page, YouTube channel and TikTok name. Anything that prints FAILED is not done.
 
-Then `[You]` set the repository **variable** `AUTOPOST` = `on`, and the secret `KT_PLATFORMS` = the platforms you connected (e.g. `instagram,facebook,youtube,tiktok`).
+Then `[You]` `hq/bin/gh variable set AUTOPOST --body on`, and `hq/bin/gh secret set KT_PLATFORMS --body instagram,facebook,youtube,tiktok` (only the platforms you connected).
 
 ### Step 5: Comment → DM, their link sent automatically (5 min) · *Card 5*
 **Meta's own rule is the way: it answers in seconds, publicly and by DM.** Set it up first, always.
@@ -279,18 +270,18 @@ Then `[You]` set the repository **variable** `AUTOPOST` = `on`, and the secret `
   - Private message: *"Here it is: {their link} - #ad, I earn a commission if you buy through my link."*
   - Comment reply (Meta pre-fills "Sent you a message!"): replace it with *"Just sent it to you - check your messages"*
   - Save, then **reload the page** and confirm the rule shows as ON.
-- **Backup only:** if Meta's rule stays silent (it can stop if Meta ever restricts the Page), turn the rule OFF and switch on the factory's own DM bot (`DM_AUTO` = `on`; the Page token needs `pages_messaging` and `instagram_manage_messages`). It answers within minutes, not seconds. **Use one system, never both**, or people get two DMs.
+- **Backup only:** if Meta's rule stays silent (it can stop if Meta ever restricts the Page), turn the rule OFF and switch on the factory's own DM bot (`hq/bin/gh variable set DM_AUTO --body on`; the Page token needs `pages_messaging` and `instagram_manage_messages`). It answers within minutes, not seconds. **Use one system, never both**, or people get two DMs.
 - **Prove it:** ask them to comment the keyword from another account (a friend or a second profile) on any post, and watch the DM arrive together. If it doesn't arrive in 2 minutes, say exactly why. Don't leave it.
 
 ### Step 6: Switch it on, and the weekly brain (2 min) · *Card 6*
-- `[You]` Start the heartbeat that makes posting really happen every 20 minutes: `gh workflow run pulse.yml` (GitHub's own timer alone runs it only every few hours).
-- `[You]` Start their first factory run: `gh workflow run factory.yml`. It stocks and transcribes their first episodes (1–3 hours). When it is done, run `plan` once yourself (a new factory has an empty month list; `CLAUDE.md` → `plan` explains it). **Pick episodes that match their lane**: the stocker starts with Kevin's newest uploads, which are mostly money and mindset. For another lane (health, real estate…), search `factory/rumble_catalog.json` by title and append 1080p+ episodes of that lane to `factory/source_plan.json`, then run the factory again, so the first clips are built the same day.
-- `[You]` Create a **weekly scheduled task in their Claude app** (it runs on their computer, where the transcript key lives): every **Monday 9:00** their time, working folder `my-factory`, prompt `plan, then report`. Tell them in one line: *"Every Monday your Claude picks the week's clips by itself while your computer is on; if it was off, it does it the next time you open Claude. You can also just type **plan** any day."*
-- `[You]` Tell them where to watch: their control panel (`https://OWNER.github.io/my-factory/`) fills up as clips are made; nothing needs their attention in the meantime.
+- Posting runs every 20 minutes by itself on Factory HQ; nothing to start.
+- `[You]` Start their first factory run: `python3 hq/client.py run factory`. It stocks and transcribes their first episodes (1–3 hours). When it is done, run `plan` once yourself (a new factory has an empty month list; `CLAUDE.md` → `plan` explains it). **Pick episodes that match their lane**: the stocker starts with Kevin's newest uploads, which are mostly money and mindset. For another lane (health, real estate…), search `factory/rumble_catalog.json` by title and append 1080p+ episodes of that lane to `factory/source_plan.json`, then run the factory again, so the first clips are built the same day.
+- `[You]` Create a **weekly scheduled task in their Claude app** (it runs on their computer; `plan` fetches what it needs from Factory HQ): every **Monday 9:00** their time, working folder `my-factory`, prompt `plan, then report`. Tell them in one line: *"Every Monday your Claude picks the week's clips by itself while your computer is on; if it was off, it does it the next time you open Claude. You can also just type **plan** any day."*
+- `[You]` Tell them where to watch: their control panel (the `panel` address in `hq.json`) fills up as clips are made; nothing needs their attention in the meantime.
 
 ### Step 7: The finish line (1 min) · *Card 7*
 - `[You]` Tick every box of **THE IDEAL SCENE** above, checking each result yourself.
-- `[You]` Open their control panel (`https://THEIR-NAME.github.io/my-factory/`) in their browser.
+- `[You]` Open their control panel (the `panel` address in `hq.json`) in their browser.
 - `[You]` Tell them in three lines:
   1. *"Your first clips arrive in a few hours, and they post by themselves."*
   2. *"Everything is on this page; bookmark it."*
@@ -313,11 +304,11 @@ Then `[You]` set the repository **variable** `AUTOPOST` = `on`, and the secret `
 | `style` | Change the look by talking ("bigger captions", "no capitals") |
 | `teach` | They show a reel they love; the next clips learn from it |
 | `money` | Read their affiliate portal with them and update their numbers |
-| `update` | Check for the newest version of the factory now (`python3 kit_update.py`). It also installs itself: GitHub checks every few hours and every weekly plan checks again, keeping everything that's theirs |
+| `update` | Check for the newest version of the factory now (`python3 kit_update.py`). It also installs itself: Factory HQ checks every day and every weekly plan checks again, keeping everything that's theirs |
 
 ## 6. IF SOMETHING BLOCKS
 - **A platform refuses a login or asks for a phone code:** they enter it; you wait. Never ask them to read you a code.
 - **Meta asks to verify the Page or the person:** they do it on their phone; you continue with the next step meanwhile.
 - **Anything takes more than 5 minutes extra:** say what it is, give the simplest workaround, and keep the finish line in sight.
 
-*Built and proven on a live account first: 214,805 views on one reel, 6 posts a day across four platforms, no servers.*
+*Built and proven on a live account first: 214,805 views on one reel, 6 posts a day across four platforms. Runs on Factory HQ, our own server.*

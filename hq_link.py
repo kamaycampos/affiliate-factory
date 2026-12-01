@@ -37,3 +37,9 @@ def panel_url(repo):
 
 def on_hq():
     return bool(os.environ.get("STORE_BASE") or conf().get("store"))
+
+
+def gh():
+    """The `gh` this factory talks to: Factory HQ's own when connected, else GitHub's."""
+    own = os.path.join(ROOT, "hq", "bin", "gh")
+    return own if (conf().get("hq") and os.path.exists(own)) else "gh"

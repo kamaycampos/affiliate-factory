@@ -13,6 +13,7 @@ Prints only the Page and Instagram names it reached. Proven pattern: WB Organics
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
 
 import key_box
+import hq_link
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 u = subprocess.run(["git", "-C", HERE, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
@@ -61,5 +62,5 @@ if not ig:
     sys.exit(f"  {p['name']} has no Instagram linked. Link it (Page settings -> Linked accounts) and re-run.")
 for k, v in (("FB_PAGE_ID", p["id"]), ("FB_ACCESS_TOKEN", p["access_token"]),
              ("IG_USER_ID", ig["id"]), ("IG_ACCESS_TOKEN", p["access_token"])):
-    subprocess.run(["gh", "secret", "set", k, "-R", REPO], input=v.encode(), check=True)
+    subprocess.run([hq_link.gh(), "secret", "set", k, "-R", REPO], input=v.encode(), check=True)
 print(f"\n  Done. Meta key stored for {REPO}. Page: {p['name']} · Instagram: @{ig.get('username')}")

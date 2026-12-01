@@ -249,6 +249,8 @@ class H(BaseHTTPRequestHandler):
         if not parts:
             return self.home()
         head = parts[0]
+        if head == "client.py":
+            return self.file(os.path.join(HERE, "client.py"), "no-cache")
         if head == "health":
             return self.send(200, "ok")
         if head == "s" and len(parts) == 4:
@@ -475,6 +477,8 @@ button{{padding:12px 20px;font-size:16px;border:0;border-radius:8px;background:#
                 except Exception as e:
                     return self.js({"ok": False, "error": str(e)})
             return self.js({"ok": True})
+        if what == "transcript-key":
+            return self.js({"key": hq_conf()["transcript_key"]})
         if what == "info":
             d = m.load()
             return self.js({"member": m.slug, "name": d.get("name"), "panel": f"{public_base()}/p/{m.slug}/",

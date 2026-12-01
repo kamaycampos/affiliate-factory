@@ -21,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _u = subprocess.run(["git", "-C", HERE, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
 _m = re.search(r"github\.com[:/]+([^/]+/[^/.]+?)(?:\.git)?/?$", _u) or re.search(r"/([^/]+/[^/.]+?)(?:\.git)?/?$", _u)
 REPO, CID = _m.group(1), sys.argv[1]
-GH = "gh"
+import hq_link
+GH = hq_link.gh()
 PORT = 8765
 REDIRECT = f"http://127.0.0.1:{PORT}/"
 SCOPES = " ".join([
