@@ -44,6 +44,9 @@ _state_lock = threading.Lock()
 _running = {}        # (slug, group) -> run_id
 _pending = {}        # (slug, group) -> run dict (one waiting run per group, newest wins)
 _procs = {}          # run_id -> Popen of the step running now (for cancel)
+_cancelled = set()   # run ids stopped by hand: no further step or job starts
+# Where jobs work (big temporary files). Not the volume: only logs and stored files live there.
+WORK = os.environ.get("HQ_WORK") or os.path.join(DATA, "work")
 
 
 def log(*a):
@@ -221,6 +224,14 @@ def _finish(m, run):
 
 
 def cancel(m, run_id):
+    _cancelled.add(run_id)
+    with _state_lock:
+        for key, pend in list(_pending.items()):
+            if pend["id"] == run_id:
+                _pending.pop(key)
+                pend["status"], pend["conclusion"] = "completed", "cancelled"
+                record(m, pend)
+                return True
     p = _procs.get(run_id)
     if p:
         try:
@@ -314,7 +325,7 @@ def _clear_tmp():
 
 def _run_job_instance(job, matrix, logf, secrets, idx):
     m, run = job.m, job.run
-    jdir = os.path.join(job.rundir, f"{job.jid}{'-' + str(idx) if idx is not None else ''}")
+    jdir = os.path.join(WORK, m.slug, run["id"], f"{job.jid}{'-' + str(idx) if idx is not None else ''}")
     ws, home, tmp = os.path.join(jdir, "ws"), os.path.join(jdir, "home"), os.path.join(jdir, "tmp")
     for d in (ws, home, tmp):
         os.makedirs(d, exist_ok=True)
@@ -358,6 +369,10 @@ def _run_job_instance(job, matrix, logf, secrets, idx):
 
     for n, step in enumerate(job.spec.get("steps") or []):
         name = step.get("name") or step.get("uses") or (step.get("run") or "").strip().split("\n")[0][:60]
+        if run["id"] in _cancelled:
+            status = "cancelled"
+            logf.write("\n!! cancelled by hand\n")
+            break
         sid = step.get("id") or f"_{n}"
         ctx["steps"][sid] = {"outputs": {}, "outcome": "skipped", "conclusion": "skipped"}
         try:
@@ -511,6 +526,10 @@ def execute(m, run):
                     if any(n not in done for n in needs):
                         continue
                     progressed = True
+                    if run["id"] in _cancelled:
+                        done[jid] = ("cancelled", {})
+                        conclusion = "cancelled"
+                        continue
                     ctx = dict(ctx_base)
                     ctx["needs"] = {n: {"result": done[n][0], "outputs": done[n][1]} for n in needs}
                     upstream = "success" if all(done[n][0] in ("success",) for n in needs) else "failure"
@@ -566,6 +585,10 @@ def execute(m, run):
         except Exception:
             logf.write(_mask(traceback.format_exc(), secrets))
             conclusion = "failure"
+    shutil.rmtree(os.path.join(WORK, m.slug, run["id"]), ignore_errors=True)
+    if run["id"] in _cancelled:
+        conclusion = "cancelled"
+        _cancelled.discard(run["id"])
     run["status"], run["conclusion"], run["updatedAt"] = "completed", conclusion, now_iso()
     record(m, run)
     log(f"{m.slug} {run['workflow']} -> {conclusion}")

@@ -514,7 +514,12 @@ button{{padding:12px 20px;font-size:16px;border:0;border-radius:8px;background:#
                             "failed_24h": sum(1 for r in rs if r.get("conclusion") == "failure"
                                               and r["createdAt"] > time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 86400)))})
             du = shutil.disk_usage(DATA)
+            os.makedirs(runner.WORK, exist_ok=True)
+            wu = shutil.disk_usage(runner.WORK)
             return self.js({"members": out, "disk_free_gb": round(du.free / 1e9, 1),
+                            "disk_total_gb": round(du.total / 1e9, 1),
+                            "work_free_gb": round(wu.free / 1e9, 1), "work_total_gb": round(wu.total / 1e9, 1),
+                            "cpus": os.cpu_count(),
                             "queues": {"heavy": runner._heavy_q.qsize(), "light": runner._light_q.qsize()},
                             "running": {f"{k[0]}:{k[1]}": v for k, v in runner._running.items()}})
         if len(parts) == 3 and parts[0] == "members" and parts[2] in ("pause", "resume") and method == "POST":
