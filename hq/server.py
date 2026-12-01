@@ -57,9 +57,9 @@ def mime(path):
 HOOK = """#!/bin/sh
 # Factory HQ: tell the server what was pushed (jobs' own pushes start nothing, like GitHub's token).
 [ -n "$HQ_JOB" ] && exit 0
-exec python3 - "$@" <<'PY'
+HQ_PUSHED="$(cat)" exec python3 - "$@" <<'PY'
 import json, os, sys, urllib.request
-lines = [l.split() for l in sys.stdin.read().splitlines() if l.strip()]
+lines = [l.split() for l in os.environ.get("HQ_PUSHED", "").splitlines() if l.strip()]
 """ + """
 body = json.dumps({"updates": lines}).encode()
 req = urllib.request.Request("%(local)s/internal/push/%(slug)s", data=body, method="POST",
@@ -108,7 +108,8 @@ def add_member(slug, display=""):
     ws = tempfile.mkdtemp(prefix="seed-")
     try:
         src = os.environ.get("HQ_SEED") or UPSTREAM
-        subprocess.run(["git", "clone", "-q", "--depth", "1", src, ws], check=True)
+        br = os.environ.get("HQ_SEED_BRANCH")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", *(["--branch", br] if br else []), src, ws], check=True)
         shutil.rmtree(os.path.join(ws, ".git"))
         personalize_tree(ws, m)
         env = dict(os.environ, HQ_JOB="seed", **git_env_for_jobs())
