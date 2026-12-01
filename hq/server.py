@@ -506,6 +506,21 @@ button{{padding:12px 20px;font-size:16px;border:0;border-radius:8px;background:#
                             "cpus": os.cpu_count(),
                             "queues": {"heavy": runner._heavy_q.qsize(), "light": runner._light_q.qsize()},
                             "running": {f"{k[0]}:{k[1]}": v for k, v in runner._running.items()}})
+        if parts == ["diag"]:
+            out = {}
+            hp = os.path.join(HERE, "hooks", "post-receive")
+            out["hook_exists"] = os.path.exists(hp)
+            out["hook_exec"] = os.access(hp, os.X_OK)
+            out["git"] = subprocess.run(["git", "--version"], capture_output=True, text=True).stdout.strip()
+            for m in members():
+                out[m.slug] = subprocess.run(["git", "--git-dir", m.git, "config", "--get", "core.hooksPath"],
+                                             capture_output=True, text=True).stdout.strip()
+            # run the hook by hand with an empty push, as receive-pack would
+            r = subprocess.run([hp], input=b"", capture_output=True,
+                               env=dict(os.environ, HQ_INTERNAL=internal_token(), HQ_LOCAL=LOCAL,
+                                        GIT_DIR=members()[0].git if members() else "."))
+            out["hook_run"] = [r.returncode, r.stdout.decode()[-300:], r.stderr.decode()[-300:]]
+            return self.js(out)
         if parts == ["defaults"]:
             p = os.path.join(DATA, "hq.json")
             if method == "POST":
