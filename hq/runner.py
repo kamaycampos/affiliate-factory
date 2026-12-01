@@ -627,6 +627,43 @@ def _tick(t):
             traceback.print_exc()
 
 
+def prune():
+    """Keep the volume from filling (GitHub releases had no limit; our disk has one).
+    1. A clip posted more than 14 days ago leaves the store (it lives on the platforms now).
+    2. Other stored files nobody refers to (old variants, stories) leave after 30 days.
+    Kevin's episodes are never pruned here: the stocker's index would still call them stocked."""
+    import calendar
+    now = time.time()
+    for m in members():
+        man = {}
+        try:
+            raw = m.show("main", "state/manifest.json")
+            for c in (json.loads(raw).get("clips", []) if raw else []):
+                man[c["file"].replace("/", "--")] = c
+        except Exception:
+            continue
+        d = m.store("media")
+        if not os.path.isdir(d):
+            continue
+        for n in os.listdir(d):
+            p = os.path.join(d, n)
+            age = now - os.path.getmtime(p)
+            c = man.get(n)
+            posted = c and c.get("posted_at")
+            try:
+                posted_ts = calendar.timegm(time.strptime(str(posted)[:19], "%Y-%m-%dT%H:%M:%S")) if posted else None
+            except ValueError:
+                posted_ts = None
+            old_post = posted_ts and now - posted_ts > 14 * 86400
+            orphan = c is None and age > 30 * 86400
+            if old_post or orphan:
+                try:
+                    os.unlink(p)
+                    log(f"prune {m.slug} media {n}")
+                except OSError:
+                    pass
+
+
 def clock():
     last = None
     while True:
@@ -635,6 +672,11 @@ def clock():
         if stamp != last:
             last = stamp
             _tick(t)
+            if t.tm_min == 23:
+                try:
+                    prune()
+                except Exception:
+                    traceback.print_exc()
         time.sleep(5)
 
 

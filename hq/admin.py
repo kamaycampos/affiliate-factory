@@ -8,6 +8,7 @@
     python3 hq/admin.py run <member> <workflow>        # start a job for them
     python3 hq/admin.py runs <member>                  # their recent runs
     python3 hq/admin.py log <member> <run-id>
+    python3 hq/admin.py default <NAME> <value>          # a setting for every factory (theirs wins)
 
 The admin token lives in ~/Kamay/private/factory_hq.json (never in a repo or a chat).
 """
@@ -85,6 +86,9 @@ def main():
     if c == "runs" and len(a) == 2:
         for r in call("GET", f"/m/{a[1]}/runs?limit=20"):
             print(f"{r['createdAt']}  {r['workflow']:<14} {r['event']:<18} {r.get('conclusion') or r['status']:<10} {r['id']}")
+        return
+    if c == "default" and len(a) in (1, 3):
+        print(call("POST", "/admin/defaults", {"name": a[1], "value": a[2]}) if len(a) == 3 else call("GET", "/admin/defaults"))
         return
     if c == "log" and len(a) == 3:
         print(call("GET", f"/m/{a[1]}/runs/{a[2]}"))

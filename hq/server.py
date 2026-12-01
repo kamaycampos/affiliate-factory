@@ -522,6 +522,21 @@ button{{padding:12px 20px;font-size:16px;border:0;border-radius:8px;background:#
                             "cpus": os.cpu_count(),
                             "queues": {"heavy": runner._heavy_q.qsize(), "light": runner._light_q.qsize()},
                             "running": {f"{k[0]}:{k[1]}": v for k, v in runner._running.items()}})
+        if parts == ["defaults"]:
+            p = os.path.join(DATA, "hq.json")
+            if method == "POST":
+                b = self.jbody()
+                if not VAR_RE.match(b.get("name", "")):
+                    return self.js({"error": "bad name"}, 400)
+                with file_lock(p):
+                    c = read_json(p, {})
+                    dv = c.setdefault("default_vars", {})
+                    if b.get("value") is None:
+                        dv.pop(b["name"], None)
+                    else:
+                        dv[b["name"]] = str(b["value"])
+                    write_json(p, c, 0o600)
+            return self.js(read_json(p, {}).get("default_vars", {}))
         if len(parts) == 3 and parts[0] == "members" and parts[2] in ("pause", "resume") and method == "POST":
             m = Member(parts[1])
             m.update(lambda d: d.update(paused=parts[2] == "pause"))

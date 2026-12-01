@@ -80,7 +80,7 @@ def main():
         base = f"/tmp/{vid}"
         r = sh(os.path.join(K, "whisper.cpp", "build", "bin", "whisper-cli"),
                "-m", os.path.join(K, "whisper.cpp", "models", "ggml-small.en.bin"),
-               "-f", wav, "-t", str(os.cpu_count() or 4), "--prompt", kt_words.PUNCT_PROMPT,
+               "-f", wav, "-t", str(int(os.environ.get("CPU_LIMIT") or 0) or os.cpu_count() or 4), "--prompt", kt_words.PUNCT_PROMPT,
                "-osrt", "-of", base)
         srt = base + ".srt"
         if not os.path.exists(srt):

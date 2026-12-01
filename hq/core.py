@@ -124,7 +124,9 @@ class Member:
         return s
 
     def vars(self):
-        return dict(self.load().get("vars", {}))
+        v = dict(hq_conf().get("default_vars", {}))     # HQ-wide defaults; the member's own win
+        v.update(self.load().get("vars", {}))
+        return v
 
     def repo(self):
         return f"hq/{self.slug}"
