@@ -18,7 +18,7 @@ RUN pip install --no-cache-dir opencv-python-headless numpy pillow requests pyya
 
 WORKDIR /app
 COPY . /app
-RUN chmod +x /app/hq/bin/gh && git config --system --add safe.directory '*' \
+RUN chmod +x /app/hq/bin/gh /app/hq/hooks/post-receive && git config --system --add safe.directory '*' \
  && git config --system user.name factory-hq && git config --system user.email factory@hq.local
 
 ENV HQ_DATA=/data HQ_WORK=/work HQ_WCACHE=/opt/wcache HQ_OWN_TMP=1 PYTHONUNBUFFERED=1 CPU_LIMIT=8

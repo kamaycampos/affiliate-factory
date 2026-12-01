@@ -1,0 +1,18 @@
+#!/bin/sh
+# Factory HQ: tell the server what a member pushed. Lives in the image, not on the volume
+# (Railway mounts the volume without the right to run files). Jobs' own pushes start
+# nothing, like GitHub's token; only pushes through the web server carry HQ_INTERNAL.
+[ -n "$HQ_JOB" ] && exit 0
+[ -z "$HQ_INTERNAL" ] && exit 0
+HQ_PUSHED="$(cat)" exec python3 - <<'PY'
+import json, os, urllib.request
+slug = os.path.basename(os.path.dirname(os.path.abspath(os.environ.get("GIT_DIR", "."))))
+lines = [l.split() for l in os.environ.get("HQ_PUSHED", "").splitlines() if l.strip()]
+req = urllib.request.Request(f"{os.environ['HQ_LOCAL']}/internal/push/{slug}",
+                             data=json.dumps({"updates": lines}).encode(), method="POST",
+                             headers={"X-HQ-Internal": os.environ["HQ_INTERNAL"], "Content-Type": "application/json"})
+try:
+    print(urllib.request.urlopen(req, timeout=30).read().decode())
+except Exception as e:
+    print("Factory HQ did not get the push:", e)
+PY

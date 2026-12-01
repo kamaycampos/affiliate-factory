@@ -54,33 +54,16 @@ def mime(path):
 
 # ------------------------------------------------------------------ members
 
-HOOK = """#!/bin/sh
-# Factory HQ: tell the server what was pushed (jobs' own pushes start nothing, like GitHub's token).
-[ -n "$HQ_JOB" ] && exit 0
-HQ_PUSHED="$(cat)" exec python3 - "$@" <<'PY'
-import json, os, sys, urllib.request
-lines = [l.split() for l in os.environ.get("HQ_PUSHED", "").splitlines() if l.strip()]
-""" + """
-body = json.dumps({"updates": lines}).encode()
-req = urllib.request.Request("%(local)s/internal/push/%(slug)s", data=body, method="POST",
-      headers={"X-HQ-Internal": "%(internal)s", "Content-Type": "application/json"})
-try:
-    print(urllib.request.urlopen(req, timeout=30).read().decode())
-except Exception as e:
-    print("HQ did not get the push:", e)
-PY
-"""
-
-
 def internal_token():
     return hq_conf().setdefault("internal", hmac.new(hq_conf()["admin_token"].encode(), b"internal", "sha256").hexdigest())
 
 
 def install_hook(m):
-    hp = os.path.join(m.git, "hooks", "post-receive")
-    open(hp, "w").write(HOOK.replace("%(local)s", LOCAL).replace("%(slug)s", m.slug)
-                        .replace("%(internal)s", internal_token()))
-    os.chmod(hp, 0o755)
+    """The push hook lives in the image (hq/hooks); the repo only points at it."""
+    subprocess.run(["git", "--git-dir", m.git, "config", "core.hooksPath", os.path.join(HERE, "hooks")], check=True)
+    old = os.path.join(m.git, "hooks", "post-receive")
+    if os.path.exists(old):
+        os.unlink(old)
 
 
 def personalize_tree(ws, m):
@@ -329,7 +312,8 @@ class H(BaseHTTPRequestHandler):
         env = dict(os.environ, GIT_PROJECT_ROOT=m.dir, GIT_HTTP_EXPORT_ALL="1", PATH_INFO="/origin.git" + rest,
                    QUERY_STRING=query, REQUEST_METHOD=method, REMOTE_USER=slug, REMOTE_ADDR="member",
                    CONTENT_TYPE=self.headers.get("Content-Type", ""),
-                   GIT_HTTP_MAX_REQUEST_BUFFER="200M")
+                   GIT_HTTP_MAX_REQUEST_BUFFER="200M", HQ_INTERNAL=internal_token(), HQ_LOCAL=LOCAL)
+        env.pop("HQ_JOB", None)
         enc = self.headers.get("Content-Encoding")
         if enc:
             env["HTTP_CONTENT_ENCODING"] = enc
