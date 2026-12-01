@@ -155,8 +155,15 @@ def release(args):
             if os.path.exists(dst) and not o.get("--clobber"):
                 die(f"asset {name} already exists (use --clobber)")
             tmp = dst + f".part-upload{os.getpid()}"
-            shutil.copyfile(f, tmp)
-            os.replace(tmp, dst)
+            try:
+                shutil.copyfile(f, tmp)
+                os.replace(tmp, dst)
+            except OSError as e:
+                try:
+                    os.unlink(tmp)        # never leave half a file filling the disk
+                except OSError:
+                    pass
+                die(f"upload of {name} failed: {e}")
         return
     if sub == "download":
         pats = o.get("-p", []) + o.get("--pattern", [])

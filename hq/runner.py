@@ -684,6 +684,11 @@ def recover():
     """After a restart: runs that were mid-flight are marked failed, so nothing hangs 'in progress'.
     Work files of runs that died with the old container are thrown away."""
     shutil.rmtree(WORK, ignore_errors=True)
+    for p in glob.glob(os.path.join(DATA, "**", "*.part-upload*"), recursive=True):
+        try:
+            os.unlink(p)
+        except OSError:
+            pass
     for m in members():
         for d in glob.glob(os.path.join(m.runs_dir, "*", "*")):
             if os.path.isdir(d) and os.path.basename(d) != "artifacts":
