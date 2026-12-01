@@ -359,6 +359,7 @@ def _run_job_instance(job, matrix, logf, secrets, idx):
         "PANEL_BASE": f"{public_base()}/p/{m.slug}",
         "KT_LOCK_URL": f"{LOCAL}/raw/{m.slug}/main/state/manifest.json",
         "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": os.path.join(HERE, "py") + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""),
     })
     if not job.heavy:
         env["TMPDIR"] = tmp
