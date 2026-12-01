@@ -4,7 +4,9 @@
 # nothing, like GitHub's token; only pushes through the web server carry HQ_INTERNAL.
 [ -n "$HQ_JOB" ] && exit 0
 [ -z "$HQ_INTERNAL" ] && exit 0
-HQ_PUSHED="$(cat)" exec python3 - <<'PY'
+HQ_PUSHED="$(cat)"   # read the push first: dash applies the heredoc below before expanding this
+export HQ_PUSHED
+exec python3 - <<'PY'
 import json, os, urllib.request
 slug = os.path.basename(os.path.dirname(os.path.abspath(os.environ.get("GIT_DIR", "."))))
 lines = [l.split() for l in os.environ.get("HQ_PUSHED", "").splitlines() if l.strip()]
