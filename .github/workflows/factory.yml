@@ -44,7 +44,7 @@ jobs:
       - name: Stock the month's HD episodes from Rumble (factory/source_plan.json first)
         run: |
           pip install -q -U "yt-dlp[default,curl-cffi]" curl_cffi
-          python factory/rumble_stock.py --max 16 --stock 20
+          python factory/rumble_stock.py --max ${{ vars.STOCK_MAX || '16' }} --stock ${{ vars.STOCK_TARGET || '20' }}
 
   tlist:
     needs: stock

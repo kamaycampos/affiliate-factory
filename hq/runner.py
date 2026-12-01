@@ -639,8 +639,13 @@ def clock():
 
 
 def recover():
-    """After a restart: runs that were mid-flight are marked failed, so nothing hangs 'in progress'."""
+    """After a restart: runs that were mid-flight are marked failed, so nothing hangs 'in progress'.
+    Work files of runs that died with the old container are thrown away."""
+    shutil.rmtree(WORK, ignore_errors=True)
     for m in members():
+        for d in glob.glob(os.path.join(m.runs_dir, "*", "*")):
+            if os.path.isdir(d) and os.path.basename(d) != "artifacts":
+                shutil.rmtree(d, ignore_errors=True)
         for r in read_json(_runs_path(m), []):
             if r.get("status") != "completed":
                 r["status"], r["conclusion"], r["updatedAt"] = "completed", "failure", now_iso()
