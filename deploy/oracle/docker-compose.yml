@@ -1,0 +1,27 @@
+# Factory HQ on an Oracle Cloud "Always Free" ARM server (4 cores, 24 GB, 200 GB). $0.
+services:
+  hq:
+    build:
+      context: /srv/hq/kit
+      dockerfile: hq/Dockerfile
+    restart: unless-stopped
+    env_file: /srv/hq/hq.env          # HQ_ADMIN_TOKEN, HQ_PUBLIC_URL (never in the repo)
+    environment:
+      CPU_LIMIT: "4"
+      HQ_SEED_BRANCH: "main"
+    volumes:
+      - /srv/hq/data:/data
+      - /srv/hq/work:/work
+    expose: ["8080"]
+  caddy:                              # free HTTPS for <ip>.sslip.io (Let's Encrypt, ZeroSSL fallback)
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - /srv/hq/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /srv/hq/caddy:/data
+    depends_on: [hq]
+  keepalive:                          # Oracle stops a free server it calls idle (CPU, network AND memory
+    image: python:3.11-alpine         # all under 20% for 7 days). Holding ~6 GB of the 24 GB keeps it "in use".
+    restart: unless-stopped
+    command: ["python3", "-c", "import time\nb=bytearray(6*1024**3)\nwhile True:\n  for i in range(0,len(b),4096): b[i]=(b[i]+1)%256\n  time.sleep(600)"]

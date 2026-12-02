@@ -1,4 +1,4 @@
-# Factory HQ: every member's factory on one server we own (Railway).
+# Factory HQ: every member's factory on one server we own (Oracle Cloud Always Free, $0).
 FROM python:3.11-slim-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

@@ -19,7 +19,14 @@ import subprocess
 import sys
 import urllib.request
 
-HQ = os.environ.get("HQ_URL", "https://hq-production-51bc98c8.up.railway.app")
+def _saved_url():
+    try:
+        return json.load(open(os.path.expanduser("~/Kamay/private/factory_hq.json"))).get("url")
+    except Exception:
+        return None
+
+
+HQ = os.environ.get("HQ_URL") or _saved_url() or "http://localhost:8080"
 PRIV = os.path.expanduser("~/Kamay/private/factory_hq.json")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
