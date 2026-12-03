@@ -27,16 +27,20 @@ echo "SUBNET $S"
 IMG=$(oci compute image list -c $C --operating-system "Canonical Ubuntu" --operating-system-version "24.04" --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --query 'data[0].id' --raw-output)
 echo "IMAGE $IMG"
 I=$(oci compute instance list -c $C --display-name factory-hq --lifecycle-state RUNNING --query 'data[0].id' --raw-output 2>/dev/null)
-for try in $(seq 1 60); do
+for try in $(seq 1 240); do
   [ -n "$I" ] && [ "$I" != "null" ] && break
   for AD in $(oci iam availability-domain list -c $C --query 'data[].name' --raw-output | tr -d '[]",'); do
-    echo "try $try $AD"
+   for SZ in 4:24 2:12; do
+    [ -n "$I" ] && break
+    echo "try $try $AD ${SZ%:*} cores ${SZ#*:} GB  $(date +%H:%M)"
     I=$(oci compute instance launch -c $C --availability-domain $AD --shape VM.Standard.A1.Flex \
-      --shape-config '{"ocpus":4,"memoryInGBs":24}' --image-id $IMG --subnet-id $S --assign-public-ip true \
+      --shape-config "{\"ocpus\":${SZ%:*},\"memoryInGBs\":${SZ#*:}}" --image-id $IMG --subnet-id $S --assign-public-ip true \
       --display-name factory-hq --ssh-authorized-keys-file ~/hq_key.pub --boot-volume-size-in-gbs 200 \
       --wait-for-state RUNNING --query data.id --raw-output 2>/tmp/launch.err)
     if [ -n "$I" ] && [ "$I" != "null" ]; then break; fi
     grep -o '"message": "[^"]*"' /tmp/launch.err | head -1; I=""
+   done
+   [ -n "$I" ] && break
   done
   [ -n "$I" ] && break
   sleep 60
