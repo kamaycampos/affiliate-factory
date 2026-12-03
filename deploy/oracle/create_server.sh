@@ -33,7 +33,7 @@ for try in $(seq 1 240); do
    for SZ in 4:24 2:12; do
     [ -n "$I" ] && break
     echo "try $try $AD ${SZ%:*} cores ${SZ#*:} GB  $(date +%H:%M)"
-    I=$(oci compute instance launch -c $C --availability-domain $AD --shape VM.Standard.A1.Flex \
+    I=$(oci compute instance launch --no-retry -c $C --availability-domain $AD --shape VM.Standard.A1.Flex \
       --shape-config "{\"ocpus\":${SZ%:*},\"memoryInGBs\":${SZ#*:}}" --image-id $IMG --subnet-id $S --assign-public-ip true \
       --display-name factory-hq --ssh-authorized-keys-file ~/hq_key.pub --boot-volume-size-in-gbs 200 \
       --wait-for-state RUNNING --query data.id --raw-output 2>/tmp/launch.err)
