@@ -1,8 +1,9 @@
 #!/bin/bash
 # Factory HQ: Always Free network + ARM server (4 OCPU / 24 GB / 200 GB) in the home region.
+# Oracle Cloud Shell: bash create_server.sh   |   Mac: OCI_TENANCY=<ocid> HQ_TMP=<dir> PATH=~/.oci-venv/bin:$PATH bash create_server.sh
 set -u
-C="$OCI_TENANCY"; L=~/hq_create.log; exec > >(tee -a $L) 2>&1
-echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPPSdwHF4IJpGJa4uq0o3Nd2BW9keSLD4xG02gKvpvzX factory-hq-oracle' > ~/hq_key.pub
+W="${HQ_TMP:-$HOME}"; C="$OCI_TENANCY"; L=$W/hq_create.log; exec > >(tee -a $L) 2>&1
+echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPPSdwHF4IJpGJa4uq0o3Nd2BW9keSLD4xG02gKvpvzX factory-hq-oracle' > $W/hq_key.pub
 V=$(oci network vcn list -c $C --display-name hq-vcn --query 'data[0].id' --raw-output 2>/dev/null)
 if [ -z "$V" ] || [ "$V" = "null" ]; then
   V=$(oci network vcn create -c $C --cidr-blocks '["10.0.0.0/16"]' --display-name hq-vcn --dns-label hqvcn --wait-for-state AVAILABLE --query data.id --raw-output)
@@ -27,7 +28,7 @@ echo "SUBNET $S"
 IMG=$(oci compute image list -c $C --operating-system "Canonical Ubuntu" --operating-system-version "24.04" --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --query 'data[0].id' --raw-output)
 echo "IMAGE $IMG"
 I=$(oci compute instance list -c $C --display-name factory-hq --lifecycle-state RUNNING --query 'data[0].id' --raw-output 2>/dev/null)
-for try in $(seq 1 100); do
+for try in $(seq 1 ${HQ_TRIES:-100}); do
   [ -n "$I" ] && [ "$I" != "null" ] && break
   for AD in $(oci iam availability-domain list -c $C --query 'data[].name' --raw-output | tr -d '[]",'); do
    for SZ in 4:24 2:12; do
@@ -35,10 +36,10 @@ for try in $(seq 1 100); do
     echo "try $try $AD ${SZ%:*} cores ${SZ#*:} GB  $(date +%H:%M)"
     I=$(oci compute instance launch --no-retry -c $C --availability-domain $AD --shape VM.Standard.A1.Flex \
       --shape-config "{\"ocpus\":${SZ%:*},\"memoryInGBs\":${SZ#*:}}" --image-id $IMG --subnet-id $S --assign-public-ip true \
-      --display-name factory-hq --ssh-authorized-keys-file ~/hq_key.pub --boot-volume-size-in-gbs 200 \
-      --wait-for-state RUNNING --query data.id --raw-output 2>/tmp/launch.err)
+      --display-name factory-hq --ssh-authorized-keys-file $W/hq_key.pub --boot-volume-size-in-gbs 200 \
+      --wait-for-state RUNNING --query data.id --raw-output 2>$W/launch.err)
     if [ -n "$I" ] && [ "$I" != "null" ]; then break; fi
-    grep -o '"message": "[^"]*"' /tmp/launch.err | head -1; I=""; sleep 40
+    grep -o '"message": "[^"]*"' $W/launch.err | head -1; I=""; sleep 40
    done
    [ -n "$I" ] && break
   done
