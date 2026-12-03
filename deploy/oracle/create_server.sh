@@ -27,7 +27,7 @@ echo "SUBNET $S"
 IMG=$(oci compute image list -c $C --operating-system "Canonical Ubuntu" --operating-system-version "24.04" --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --query 'data[0].id' --raw-output)
 echo "IMAGE $IMG"
 I=$(oci compute instance list -c $C --display-name factory-hq --lifecycle-state RUNNING --query 'data[0].id' --raw-output 2>/dev/null)
-for try in $(seq 1 240); do
+for try in $(seq 1 100); do
   [ -n "$I" ] && [ "$I" != "null" ] && break
   for AD in $(oci iam availability-domain list -c $C --query 'data[].name' --raw-output | tr -d '[]",'); do
    for SZ in 4:24 2:12; do
@@ -38,12 +38,12 @@ for try in $(seq 1 240); do
       --display-name factory-hq --ssh-authorized-keys-file ~/hq_key.pub --boot-volume-size-in-gbs 200 \
       --wait-for-state RUNNING --query data.id --raw-output 2>/tmp/launch.err)
     if [ -n "$I" ] && [ "$I" != "null" ]; then break; fi
-    grep -o '"message": "[^"]*"' /tmp/launch.err | head -1; I=""
+    grep -o '"message": "[^"]*"' /tmp/launch.err | head -1; I=""; sleep 40
    done
    [ -n "$I" ] && break
   done
   [ -n "$I" ] && break
-  sleep 60
+  sleep 120
 done
 IP=$(oci compute instance list-vnics --instance-id $I --query 'data[0]."public-ip"' --raw-output)
 echo "HQ_SERVER_IP=$IP"
