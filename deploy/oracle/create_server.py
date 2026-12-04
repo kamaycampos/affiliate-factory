@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create Factory HQ's Always Free ARM server on Oracle Cloud and keep trying until it exists.
 
-Free limits respected: ONE VM.Standard.A1.Flex (4 OCPU / 24 GB, else 2 / 12), 200 GB boot disk.
+Free limits respected: ONE VM.Standard.A1.Flex (4 OCPU / 24 GB, else 2 / 12, else 1 / 6), 200 GB boot disk.
 Uses ~/.oci/config (API key). Run with the OCI venv:  ~/.oci-venv/bin/python create_server.py
 Prints HQ_SERVER_IP=<ip> and writes it to ./server_ip when done.
 """
@@ -13,10 +13,13 @@ import oci
 
 NAME = "factory-hq"
 SHAPE = "VM.Standard.A1.Flex"
-SIZES = [(4, 24), (2, 12)]
+# Smaller sizes are far easier to get; grow.py on the server grows it to 4/24 later.
+SIZES = [(4, 24), (2, 12), (1, 6)]
 PUBKEY = ("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPPSdwHF4IJpGJa4uq0o3Nd2BW9keSLD4xG02gKvpvzX "
           "factory-hq-oracle")
 ROUNDS = int(os.environ.get("HQ_TRIES", "2000"))
+# 200 GB is the free total for ALL disks; while the 50 GB helper exists the server takes 150.
+BOOT_GB = int(os.environ.get("HQ_BOOT_GB", "200"))
 
 cfg = oci.config.from_file()
 T = cfg["tenancy"]
@@ -118,7 +121,7 @@ def main():
                         compartment_id=T, availability_domain=ad, shape=SHAPE, display_name=NAME,
                         shape_config=oci.core.models.LaunchInstanceShapeConfigDetails(ocpus=ocpu, memory_in_gbs=mem),
                         source_details=oci.core.models.InstanceSourceViaImageDetails(
-                            image_id=img, boot_volume_size_in_gbs=200),
+                            image_id=img, boot_volume_size_in_gbs=BOOT_GB),
                         create_vnic_details=oci.core.models.CreateVnicDetails(subnet_id=sub.id, assign_public_ip=True),
                         metadata={"ssh_authorized_keys": PUBKEY})).data
                     log("LAUNCHED", ad, ocpu, "cores", mem, "GB")
