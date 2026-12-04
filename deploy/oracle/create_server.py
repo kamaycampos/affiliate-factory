@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create Factory HQ's Always Free ARM server on Oracle Cloud and keep trying until it exists.
 
-Free limits respected: ONE VM.Standard.A1.Flex (4 OCPU / 24 GB, else 2 / 12, else 1 / 6), 200 GB boot disk.
+Free limits respected: ONE VM.Standard.A1.Flex (2 OCPU / 12 GB, else 1 / 6), 200 GB boot disk.
 Uses ~/.oci/config (API key). Run with the OCI venv:  ~/.oci-venv/bin/python create_server.py
 Prints HQ_SERVER_IP=<ip> and writes it to ./server_ip when done.
 """
@@ -13,8 +13,9 @@ import oci
 
 NAME = "factory-hq"
 SHAPE = "VM.Standard.A1.Flex"
-# Smaller sizes are far easier to get; grow.py on the server grows it to 4/24 later.
-SIZES = [(4, 24), (2, 12), (1, 6)]
+# Always Free A1 = 2 OCPU / 12 GB total (Oracle docs, 2026; it was 4/24). 1/6 is easier to get;
+# grow.py on the server grows it to 2/12 later. Never above 2/12: that would not be free.
+SIZES = [(2, 12), (1, 6)]
 PUBKEY = ("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPPSdwHF4IJpGJa4uq0o3Nd2BW9keSLD4xG02gKvpvzX "
           "factory-hq-oracle")
 ROUNDS = int(os.environ.get("HQ_TRIES", "2000"))

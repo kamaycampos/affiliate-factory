@@ -1,4 +1,4 @@
-# Factory HQ on an Oracle Cloud "Always Free" ARM server (4 cores, 24 GB, 200 GB). $0.
+# Factory HQ on an Oracle Cloud "Always Free" ARM server (2 cores, 12 GB, 200 GB). $0.
 services:
   hq:
     build:

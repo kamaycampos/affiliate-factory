@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """On the Oracle server (systemd timer hq-grow, every 15 min): if Factory HQ got a smaller free size,
-ask Oracle to grow it to the full Always Free size, 4 cores / 24 GB. Oracle reboots it (about 2 minutes);
+ask Oracle to grow it to the full Always Free size, 2 cores / 12 GB. Oracle reboots it (about 2 minutes);
 Docker brings HQ back. Stops trying once it is full size. Free: stays inside the Always Free limits."""
 import json, os, sys, urllib.request
 import oci
@@ -19,13 +19,13 @@ me = json.load(urllib.request.urlopen(req, timeout=10))
 cfg = oci.config.from_file("/srv/hq/oci/config")
 cp = oci.core.ComputeClient(cfg)
 inst = cp.get_instance(me["id"]).data
-if inst.shape_config.ocpus >= 4:
+if inst.shape_config.ocpus >= 2:
     os.system("systemctl disable --now hq-grow.timer >/dev/null 2>&1")
-    log("full size (4 cores / 24 GB): timer off")
+    log("full size (2 cores / 12 GB): timer off")
     sys.exit(0)
 try:
     cp.update_instance(inst.id, oci.core.models.UpdateInstanceDetails(
-        shape_config=oci.core.models.UpdateInstanceShapeConfigDetails(ocpus=4, memory_in_gbs=24)))
-    log("GROWING from %s cores to 4 cores / 24 GB (Oracle reboots it)" % inst.shape_config.ocpus)
+        shape_config=oci.core.models.UpdateInstanceShapeConfigDetails(ocpus=2, memory_in_gbs=12)))
+    log("GROWING from %s core to 2 cores / 12 GB (Oracle reboots it)" % inst.shape_config.ocpus)
 except oci.exceptions.ServiceError as e:
     log("not yet: %s %s" % (e.status, e.message))
