@@ -36,6 +36,20 @@ CLOUD = "--cloud" in sys.argv
 MINE = re.compile(r"^(my_brand/|state/|docs/|factory/plans/|factory/reports/"
                   r"|factory/source_plan\.json$|factory/kt_series\.json$|factory/MASTERY\.md$)")
 WORKFLOWS = ".github/workflows/"
+
+
+# THE MEMBER CAN CHANGE ANYTHING (kit 1.7.2, 5 Dec 2026, Kamay: "she should be able to change anything she
+# would like ... just like I can do for mine"). Until now an update replaced every kit file, so a member's own
+# change to the renderer, the checker or a workflow was quietly undone a few hours later. my_brand/keep.json:
+#   {"files": ["factory/pipeline/kt_render.py", ...], "auto_update": true}
+# "files": kit files the member changed on purpose - an update never replaces them and says so.
+# "auto_update": false - no update installs at all (not from GitHub, not from the computer) until it is true again.
+def keep_list():
+    try:
+        d = json.load(open(os.path.join(HERE, "my_brand", "keep.json")))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
 # personalize.py writes the member's repo name over these two strings in every file,
 # this one included, so they are spelled in two halves here.
 P_REPO = "YOUR-GITHUB-" + "NAME/YOUR-REPO"
@@ -84,6 +98,13 @@ def main():
     owner, name = repo.split("/", 1)
     pages = f"{owner.lower()}.github.io/{name}"
     files = [f for f in git("ls-tree", "-r", "--name-only", new_sha).stdout.splitlines() if f and not MINE.match(f)]
+    keep = keep_list()
+    if keep.get("auto_update") is False:
+        say(f"Updates are paused by you (my_brand/keep.json auto_update false); the kit is on {new_kit['version']}, "
+            f"you are on {kit['version']}. Set it to true (or remove it) to update.")
+        return
+    kept = [f for f in files if f in set(keep.get("files") or []) and f != "KIT.json"]
+    files = [f for f in files if f not in kept]
     behind = ver(new_kit["version"]) > ver(kit["version"])
     same = ver(new_kit["version"]) == ver(kit["version"])
     # Workflow files that are not the original's (with the member's repo name written in).
@@ -162,6 +183,9 @@ def main():
         say(f"UPDATED: version {new_kit['version']} is now complete ({len(stale)} workflow file(s) installed).")
         return
     say(f"UPDATED: {kit['version']} -> {new_kit['version']}. Everything that is the member's own was kept." + later)
+    if kept:
+        say(f"  kept YOUR version of {len(kept)} file(s) (my_brand/keep.json): {', '.join(kept)} - compare with the kit's: "
+            f"git diff {new_sha[:7]} -- <file>")
     for c in fresh[:8]:
         say(f"  new: {c}")
 
