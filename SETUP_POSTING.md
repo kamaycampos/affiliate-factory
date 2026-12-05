@@ -9,6 +9,7 @@ Each platform is separate. Connect one, switch autopilot on, and add the next wh
 | Instagram + Facebook | ~20 min, one setup covers both | Reels, Stories and Trial Reels posted automatically, and comment → DM with your link |
 | YouTube | ~15 min + a one-time Google review | Shorts posted automatically with covers |
 | TikTok | ~15 min | Each clip lands in your TikTok drafts with its caption; you tap **Post** |
+| TikTok posts itself (Buffer, free) | ~5 min more | Every TikTok clip **publishes by itself**, in full HD, through your own free Buffer |
 
 ## Instagram + Facebook (Meta)
 You need:
@@ -51,6 +52,16 @@ You need a free TikTok developer app with **Content Posting API** and **Login Ki
 - `TT_REFRESH_TOKEN`
 
 Clips land in your TikTok inbox as drafts, which lets you add a trending sound before you tap Post.
+
+### TikTok that posts itself: your own free Buffer (new in 1.7.0)
+TikTok only lets a personal app drop clips in your drafts. **Buffer** (buffer.com) is allowed to publish, and its **free plan** (3 channels, $0, no card) does it for you. Proven on our own accounts since 4 Dec 2026: no tap, and TikTok keeps the full 1080x1920 picture, because Buffer gets the factory's full-quality copy (drafts get a lighter copy for your phone).
+1. Make a free account at **buffer.com** with **your own email** (never someone else's Buffer).
+2. In Buffer: **Channels → Connect TikTok**. Buffer uses the TikTok account your browser is signed in to on tiktok.com, so sign in there as **your** TikTok first.
+3. Your Claude starts `buffer_key.py` and opens a paste box in your Chrome. In Buffer: **Settings → API** (publish.buffer.com/settings/api) → **Create a new API key**, copy it, paste it in the box, click **Save**. It finds your TikTok channel by itself and stores:
+   - secret `BUFFER_API_KEY`
+   - variables `BUFFER_ORG_ID`, `BUFFER_TIKTOK_CHANNEL`, `TIKTOK_VIA` = `buffer`
+
+Keep `tiktok` in `KT_PLATFORMS`. If Buffer ever fails on a clip, that clip goes to your TikTok drafts as before (if your TikTok app is connected), so nothing is lost. The factory never sends more than **5 TikToks a day** per account (TikTok's own limit for apps); a 6th waits for the next free slot. To go back to drafts: delete the variable `TIKTOK_VIA`.
 
 ## Switch it on
 1. Repo → Settings → Secrets and variables → Actions → **Variables** tab → New variable: `AUTOPOST` = `on`
