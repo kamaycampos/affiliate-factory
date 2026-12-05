@@ -54,12 +54,36 @@ except Exception:
 
 SERIES = os.path.join(os.path.expanduser("~/Kamay"), "kt_series.json")
 
+# YOUR OWN HOOK RULE (kit 1.7.1, 5 Dec 2026). A member chooses the rule in my_brand/hooks.json, which
+# kit updates never replace:  {"rule": "stab", "max_words": 9, "question_line1": true}
+#   rule "promise" (default) = the proven direct openers below; "stab" = a claim that lands, no announcer
+#   words (Why/How/What...), no riddle - Yaren's rule since 8 Sept. question_line1: line 1 may ask, line 2 may not.
+# Before this, the rule was picked by folder name only (AR_ = stab), so a member could not keep her own
+# rule without editing this file, and every kit update put it back.
+def _member_rule():
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        d = json.load(open(os.path.join(root, "my_brand", "hooks.json")))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+MEMBER = _member_rule()
+
 # Spelled-out counts are a direct promise too - "Two habits that grow the money
 # part of your brain" tells a stranger exactly what they get. The first version
 # of this lint only looked for DIGITS and failed that hook, which was correct
 # English and correct strategy. Lint the rule, not the wording.
+# THE PROVEN SHAPES (25 Nov 2026, measured on TikTok; in Kamay's machine since then, here since 1.7.1):
+# the two Kevin accounts that win (medians 36,500 and 25,250 views a clip) top out on a plain COMMAND or
+# CALL-OUT to the viewer: "This is why you should write in cursive" 1.6M, "Be careful with who you associate
+# with" 772K, "Do these things if you want to be wealthy" 588K. This lint used to refuse all three.
 DIRECT = re.compile(r"^(how|why|what|when|where|which|the|a |an |"
-                    r"one|two|three|four|five|six|seven|eight|nine|ten)\b", re.I)
+                    r"one|two|three|four|five|six|seven|eight|nine|ten|"
+                    r"this is why|be careful|do these|do this|do not|don't|never|stop|"
+                    r"smart people|rich people|successful people|broke people|"
+                    r"if you|you |your |write|read|say|tell)\b", re.I)
 NUMBER = re.compile(r"[\d$%]")
 RIDDLE = re.compile(r"^(some|there('s| is| are)|nobody|everyone|no one|"
                     r"this is what|it (is|was)|he |she |they |i )", re.I)
@@ -89,7 +113,7 @@ def problems(hook, brand=""):
     if len(hook) > 2:
         out.append(f"{len(hook)} lines (max 2)")
     first = hook[0].strip()
-    stab = str(brand).upper().startswith("AR")
+    stab = str(brand).upper().startswith("AR") or MEMBER.get("rule") == "stab"
     if stab:
         if ANNOUNCER.match(first):
             out.append(f'announces a topic instead of making a claim: '
@@ -97,8 +121,9 @@ def problems(hook, brand=""):
         if RIDDLE.match(first) and not NUMBER.search(first) \
                 and not re.match(r"^(he|she|they|i|we|it)\b", first, re.I):
             out.append(f'opens on a vague riddle: "{first}"')
-        if "?" in " ".join(hook):
-            out.append("a question is not a stab - make it a statement")
+        if "?" in " ".join(hook[1:] if MEMBER.get("question_line1") else hook):
+            out.append("a question is not a stab - make it a statement"
+                       + (" (line 1 may ask, line 2 may not)" if MEMBER.get("question_line1") else ""))
         # A terminal full stop is ALLOWED here. "That was you." lands because
         # of the stop, not in spite of it.
     else:
@@ -162,7 +187,9 @@ def main():
 
 
 
-MAX_WORDS = 6
+# 9, not 6 (25 Nov 2026, Kamay's machine; kit 1.7.1): the proven winners above run 7-9 words, and a plain
+# sentence of 9 reads at a glance. A member can set her own in my_brand/hooks.json ("max_words").
+MAX_WORDS = int(MEMBER.get("max_words") or 9)
 _problems_base = problems
 
 

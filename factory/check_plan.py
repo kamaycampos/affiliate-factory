@@ -32,7 +32,12 @@ def _core(h, b):
     errs = []
     n = sum(len(l.split()) for l in h if l.strip())
     if not h or n == 0: errs.append("no hook")
-    if n > 6: errs.append(f"{n} words - max 6")
+    mx = 9                                        # kit 1.7.1: 9 like the real lint, or the member's own
+    try:
+        mx = int(json.load(open(os.path.join(os.path.dirname(HERE), "my_brand", "hooks.json"))).get("max_words") or 9)
+    except Exception:
+        pass
+    if n > mx: errs.append(f"{n} words - max {mx}")
     return errs
 
 
@@ -47,6 +52,14 @@ try:
 except Exception as e:
     print(f"(hook lint unavailable: {type(e).__name__}: {str(e)[:80]}; using the core rules)")
     _real = None
+
+
+# A member on the stab rule (my_brand/hooks.json, kit 1.7.1) gets the stakes word list as a warning,
+# exactly as AR_ always did: that list is tuned to the money lane.
+try:
+    _STAB = json.load(open(os.path.join(os.path.dirname(HERE), "my_brand", "hooks.json"))).get("rule") == "stab"
+except Exception:
+    _STAB = False
 
 
 def lint(h, b):
@@ -296,7 +309,7 @@ for path in sys.argv[1:]:
                     errs.append("trial_hooks on more than one clip: until one experiment has posted "
                                 "all its arms as Trial Reels (state/variants.json), one clip a plan")
         ns = no_stakes(c.get("hook") or [], b)
-        if ns and (STAKES_WARN or fam == "AR"): print(f"   ~ {s}: hook - {ns}")
+        if ns and (STAKES_WARN or fam == "AR" or _STAB): print(f"   ~ {s}: hook - {ns}")
         elif ns: errs.append(f"{s}: hook - {ns}")
         worn = [w for w in re.findall(r"[a-z']+", " ".join(c.get("hook") or []).lower()) if w in tired]
         if worn: errs.append(f"{s}: hook leans on worn-out word(s): {', '.join(sorted(set(worn)))}")
