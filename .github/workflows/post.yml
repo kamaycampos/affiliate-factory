@@ -116,6 +116,11 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          # TikTok through YOUR OWN free Buffer (1.7.0): publishes by itself; unset = drafts as before (buffer_key.py)
+          TIKTOK_VIA: ${{ vars.TIKTOK_VIA }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL: ${{ vars.BUFFER_TIKTOK_CHANNEL }}
+          BUFFER_ORG_ID: ${{ vars.BUFFER_ORG_ID }}
           GH_TOKEN: ${{ github.token }}          # to append the posted log in the release
         run: python run_once.py
 
