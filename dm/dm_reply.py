@@ -210,10 +210,15 @@ def run(dry=False):
                 # replied to the comment"). It tells the viewer to check their messages -
                 # a DM from a page they don't follow lands in Requests - and other viewers
                 # see that commenting works. Never fatal: the DM is what matters.
-                if platform == "instagram" and os.environ.get("DM_PUBLIC_REPLY", "on") != "off":
+                # FACEBOOK TOO (6 Dec 2026, Kamay: "should it comment back to who ever comments a key
+                # word?"). On Facebook the answer is a comment under theirs (/{id}/comments), and the DM
+                # lands in Messenger's Message requests, so the reply says where to look.
+                if os.environ.get("DM_PUBLIC_REPLY", "on") != "off":
+                    fb = platform == "facebook"
                     try:
-                        r = requests.post(f"{G}/{cid}/replies", timeout=T, params={
-                            "message": os.environ.get("DM_PUBLIC_TEXT") or "Just sent it to you - check your messages \U0001F4E9",
+                        r = requests.post(f"{G}/{cid}/{'comments' if fb else 'replies'}", timeout=T, params={
+                            "message": (os.environ.get("DM_PUBLIC_TEXT_FB") or "Just sent it to you - check your Messenger (Message requests) \U0001F4E9")
+                            if fb else (os.environ.get("DM_PUBLIC_TEXT") or "Just sent it to you - check your messages \U0001F4E9"),
                             "access_token": tok})
                         rec["public_reply"] = "ok" if r.ok and "id" in (r.json() or {}) else (r.json() or {}).get("error", {}).get("message", "")[:120]
                     except Exception as e:
