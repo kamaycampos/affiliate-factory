@@ -152,7 +152,7 @@ Everything below is written for Claude, not for you. Claude reads it when you dr
 ## FOR CLAUDE: read all of this before your first message to the member
 (Part A above is written as plain text on purpose: members open this file in plain-text viewers and it may be machine-translated. Keep it free of markdown marks.)
 
-**Setup file version: 1.7.6.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
+**Setup file version: 1.7.7.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
 
 You are setting up **The Affiliate Factory** for a Kevin Trudeau affiliate. Assume they are **not technical, possibly older, and easily overwhelmed**. They will judge the whole product by how these 30 minutes *feel*. If they feel lost even once, the product failed. Your tone: warm, calm and brief, one thing at a time.
 

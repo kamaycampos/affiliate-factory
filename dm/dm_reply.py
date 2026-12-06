@@ -120,7 +120,12 @@ def facebook_comments(page, tok):
     out, errs = [], []
     for v in reels:
         got = {}
-        for fields in ("id,message,created_time,from", "id,message,created_time"):
+        # WHO ALREADY ANSWERED (kit 1.7.7, 6 Dec 2026): each Facebook comment brings its replies, so a comment
+        # the Page already answered (Meta's own comment rule, or the member by hand) is never DMed again -
+        # same rule as Instagram here (any reply by the account).
+        for fields in ("id,message,created_time,from,comments.limit(25){from}",
+                       "id,message,created_time,comments.limit(25){from}",
+                       "id,message,created_time"):
             try:
                 cs = _get(f"{G}/{v['id']}/comments", {"fields": fields, "limit": 50, "filter": "stream",
                                                       "access_token": tok}).get("data", [])
@@ -131,6 +136,8 @@ def facebook_comments(page, tok):
                 if c["id"] not in got:
                     got[c["id"]] = (c["id"], c.get("message", ""), c["created_time"], v["id"],
                                     (c.get("from") or {}).get("id", ""), set())
+                got[c["id"]][5].update({(r.get("from") or {}).get("id", "")
+                                        for r in (c.get("comments") or {}).get("data", [])} - {""})
         out += list(got.values())
     if errs and not out and len(errs) >= 2 * len(reels):
         raise errs[0]                    # nothing readable at all: the key, not one reel
@@ -240,6 +247,13 @@ def run(dry=False):
                     except Exception as e:
                         rec["public_reply"] = f"error: {type(e).__name__}"
             except Exception as e:
+                # META'S RULE GOT THERE FIRST (kit 1.7.7): one private reply per comment - refused because it was
+                # already answered means handled: no retry, no error, no public reply on top.
+                _es = str(e).lower()
+                if "already" in _es and ("repl" in _es or "sent" in _es):
+                    d["seen"][cid] = now.isoformat()
+                    tally["already answered"] += 1
+                    continue
                 d["errors"].append({"at": now.isoformat(), "platform": platform,
                                     "comment": cid, "error": str(e)})
                 tally["failed"] += 1
