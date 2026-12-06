@@ -2,7 +2,7 @@
  "version": "1.7.3",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
-  "1.7.3: a Facebook keyword comment now also gets a public reply under it ('Just sent it to you - check your Messenger (Message requests)'), like Instagram, so the viewer knows where the gift is",
+  "1.7.3: a Facebook keyword comment now also gets a public reply under it ('Just sent it to you - check your Messenger (Message requests)'), like Instagram, so the viewer knows where the gift is; Facebook comments are read reel by reel, so one unreadable reel no longer hides every keyword comment",
   "1.7.2: change ANY file of your factory and keep it - list it in my_brand/keep.json and updates never replace it (they tell you what they kept); auto_update false pauses updates",
   "1.7.1: your OWN hook rule that updates never undo - my_brand/hooks.json: rule promise (default) or stab, max_words, question_line1; every member now gets the proven 25 Nov openers (This is why..., Be careful..., Do these...) and up to 9 words",
   "1.7.0: TikTok can post ITSELF through your own free Buffer (buffer.com, 3 channels, $0): one paste box (buffer_key.py), full-HD copy; never more than 5 TikToks a day per account (TikTok's limit), a 6th waits for the next free slot instead of being lost",
