@@ -152,7 +152,7 @@ Everything below is written for Claude, not for you. Claude reads it when you dr
 ## FOR CLAUDE: read all of this before your first message to the member
 (Part A above is written as plain text on purpose: members open this file in plain-text viewers and it may be machine-translated. Keep it free of markdown marks.)
 
-**Setup file version: 1.7.5.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
+**Setup file version: 1.7.6.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
 
 You are setting up **The Affiliate Factory** for a Kevin Trudeau affiliate. Assume they are **not technical, possibly older, and easily overwhelmed**. They will judge the whole product by how these 30 minutes *feel*. If they feel lost even once, the product failed. Your tone: warm, calm and brief, one thing at a time.
 
@@ -189,6 +189,7 @@ Check each one yourself before you say "done". Don't take a tool's word for it: 
 - [ ] Their style is chosen, and they have **seen** what a clip will look like
 - [ ] Instagram, Facebook and YouTube post automatically; TikTok posts by itself through their own Buffer (or, if they skipped Buffer, lands in their TikTok inbox with each caption ready to copy on their Captions board)
 - [ ] `check_keys` prints all four account names, no FAILED
+- [ ] Their Meta app reads **Live** (not Development), so strangers see their Facebook reels
 - [ ] Comment → DM answers their keyword (prove it: comment the keyword from a second account and watch the DM arrive)
 - [ ] The first factory run has started (the first clips arrive in 1–3 hours)
 - [ ] The weekly planning task exists in their Claude app (Monday morning) and they know it runs when the computer is on
@@ -260,6 +261,7 @@ Ask **one question at a time**, with examples they can see or hear:
   5. `[You]` **My Apps → Create app → Other → Business**, name it `My Factory`. Open **Graph API Explorer**, pick their app, tick: `pages_show_list, pages_read_engagement, pages_manage_posts, business_management, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_insights, instagram_manage_messages`.
   6. `[Them]` **Generate Access Token → Continue as… → tick THEIR Page and THEIR Instagram** (check the ID numbers if two pages look alike) **→ Save**. If their Page or Instagram is missing from that list, close it, reload, and generate again.
   7. `[You]` Start `python3 -u meta_key.py <APP_ID> > .meta_key.log 2>&1 &` and open the address in `.key_box_url` in their Chrome. `[Them]` paste the **App secret** (App settings → Basic → Show) in box 1 and the **token** from the Explorer in box 2, click **Save**. If they hold more than one Page, a second page asks which one: they click theirs. The log prints their Page and @Instagram name.
+  8. `[You]` **Switch their app to Live**, or nobody but them sees their Facebook reels: Meta shows the posts of an app in Development mode only to people with a role on that app: your reels post fine but strangers never see them (our WB page: 159 machine reels, 0 plays, Nov 2026). App settings → Basic: Privacy Policy URL + User data deletion URL = `https://OWNER.github.io/my-factory/legal/privacy.html`, Terms = `…/legal/terms.html`, Category **Business**, App icon only if Meta asks → **Save changes** → **Publish**. Read the dashboard back: it must say **Live** (Spanish: *Publicada*). Then run `check_keys` again: it must still print their Page and Instagram.
 - **YouTube (~8 min), in the Chrome that is logged in to their YouTube:**
   1. `[You]` console.cloud.google.com → new project `my-factory` (`[Them]` accept Google Cloud's terms if asked). Enable **YouTube Data API v3** AND **YouTube Analytics API**, and re-open each to confirm it says **Enabled**.
   2. `[You]` Google Auth Platform → Get started: app name `My Factory`, their email, **External**, their email again; `[Them]` tick the User Data Policy → **Create**. **Branding:** home page = their panel `https://OWNER.github.io/my-factory/`, privacy = `…/legal/privacy.html`, terms = `…/legal/terms.html`, authorized domain = `OWNER.github.io` → Save. **Audience → Publish app → Confirm** (in Testing, the key dies after 7 days).

@@ -19,7 +19,7 @@ In the Instagram app: **Settings and activity** → **Messages and story replies
 2. **My Apps** → **Create app** → choose **Other** → **Business** → name it, e.g. `My Factory` → **Create app**.
 3. In the app: **App settings → Basic**. Tell Claude the **App ID** (a number, not a secret). Leave the **App secret** on the page: you paste it in step 5, into a box, never into the chat.
 
-Your app stays in development mode, which is enough to post and send DMs on accounts you own. Meta's App Review is not needed.
+**Then switch the app to Live (2 min, after step 5). Claude does it; you may be asked to confirm.** Meta shows the posts of an app in Development mode only to people with a role on that app: your reels post fine but strangers never see them (our WB page: 159 machine reels, 0 plays, Nov 2026). App settings → **Basic**: Privacy Policy URL and User data deletion URL = `https://YOUR-NAME.github.io/my-factory/legal/privacy.html`, Terms of Service URL = `…/legal/terms.html`, Category = **Business**, an App icon if Meta asks (your logo, 1024×1024) → **Save changes**. Then **Publish** (top of the dashboard; the mode must read **Live** / *Publicada*). Meta's App Review is not needed for your own Page and Instagram.
 
 ## 5. Get your token (3 min). You click, Claude does the rest:
 1. Open **developers.facebook.com/tools/explorer**
