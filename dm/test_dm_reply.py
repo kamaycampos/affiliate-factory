@@ -52,8 +52,12 @@ def get(url, params=None, timeout=None):
     raise AssertionError(url)
 
 
+public = []
+
+
 def post(url, params=None, json=None, timeout=None):
-    if url.endswith("/replies"):
+    if url.endswith("/replies") or url.endswith("/comments"):     # the public reply (IG / Facebook)
+        public.append((url.split("/")[-2], url.split("/")[-1], (params or {}).get("message", "")))
         return R({"id": "r1"})
     sent.append((json["recipient"]["comment_id"], json["message"]["text"]))
     return R({"message_id": "mid"})
@@ -70,4 +74,8 @@ assert first == ["c1", "c4", "f1"], first
 assert len(sent) == 3, "a second run must send nothing"
 assert all("#ad" in t and "https://example.com/me" in t for _, t in sent)
 assert set(json.load(open(m.STATE))["sent"]) == {"c1", "c4", "f1"}
+pub = {c: (kind, text) for c, kind, text in public}
+assert sorted(pub) == ["c1", "c4", "f1"] and len(public) == 3, public
+assert pub["f1"][0] == "comments" and "Messenger" in pub["f1"][1], "Facebook: a comment under theirs, pointing to Messenger"
+assert all(pub[c][0] == "replies" for c in ("c1", "c4"))
 print("comment -> DM: all checks pass")
