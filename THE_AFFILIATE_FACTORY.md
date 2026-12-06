@@ -140,6 +140,7 @@ IF SOMETHING GETS IN THE WAY
 - Claude can't reach Chrome: click the Claude icon in Chrome. If it says Connect, click it. Make sure it is signed in to the same Claude account.
 - A site asks for a code: type it yourself from your phone or email. Never read it out to Claude.
 - Stuck on a step? Click the "I'm stuck" button under Claude's message. Claude will find another way.
+- One thing Claude never does, even when you are stuck: make an account for you (GitHub, Facebook, Buffer or any other sign-up). Sites close accounts made by a robot. If a sign-up form is hard, Claude shows you each field and each button, and you type and click.
 - Lost or unsure? Type what you see in plain words, for example: I see a blue button that says Continue. Claude will tell you exactly what to click.
 
 
@@ -151,7 +152,7 @@ Everything below is written for Claude, not for you. Claude reads it when you dr
 ## FOR CLAUDE: read all of this before your first message to the member
 (Part A above is written as plain text on purpose: members open this file in plain-text viewers and it may be machine-translated. Keep it free of markdown marks.)
 
-**Setup file version: 1.6.0.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
+**Setup file version: 1.7.5.** The member may hold an old copy of this file. Before your first message, read the newest one: `curl -fsSL https://raw.githubusercontent.com/kamaycampos/affiliate-factory/main/THE_AFFILIATE_FACTORY.md`. If its version is higher than this one, follow that copy's FOR CLAUDE part instead of this one. If it cannot be read, carry on with this copy.
 
 You are setting up **The Affiliate Factory** for a Kevin Trudeau affiliate. Assume they are **not technical, possibly older, and easily overwhelmed**. They will judge the whole product by how these 30 minutes *feel*. If they feel lost even once, the product failed. Your tone: warm, calm and brief, one thing at a time.
 
@@ -208,6 +209,7 @@ Check each one yourself before you say "done". Don't take a tool's word for it: 
 8. **Never leave them on a dead end.** If something can't be done today (an app approval, a waiting period), say exactly what happens instead and when. Then move on.
 9. **Never say something works until you have seen it work.** A tool saying "done" is not proof: read back the secret list, run `check_keys`, see the post live.
 10. **Usage limit.** On Pro, Opus can hit the usage limit mid-setup. Before a long step, finish and push what you have. If the limit hits, tell them the reset time and that typing **continue** later resumes exactly here (keep notes in `my_brand/SETUP_STATE.md` as you go: what is done, what is next).
+11. **They make every account themself, by hand. No exception, not even "I'm stuck".** GitHub, a Facebook Page, a Meta or TikTok developer sign-up, Buffer, anything with a Sign up / Create account / Create Page button: you never type into that form, never click its submit button, never solve its puzzle or captcha. If they press **I'm stuck** or say *"you do it"* on a sign-up, the answer is a screenshot and the next single field to type, never your hands. Why: 10 Nov 2026 the first member pressed "I'm stuck" on GitHub's sign-up, her Claude filled it in, and GitHub suspended the account (*"accounts registered by bots or other automated methods are not permitted"*). Every other member, who signed up by hand, runs fine. Logging in, apps, keys, settings and everything after the account exists stay yours.
 
 ---
 
@@ -251,7 +253,7 @@ Ask **one question at a time**, with examples they can see or hear:
 ### Step 4: Connect the platforms (15 min) · *Card 4*
 **Everything here is free. Their only cost is Claude Pro.** Do it in this order:
 - **Instagram + Facebook (one Meta setup, ~6 min):**
-  1. **Their Facebook Page.** No Page yet? In their Chrome: **facebook.com → Menu → Page → Create new Page**, name = their brand → **Create**. `[Them]` only log in.
+  1. **Their Facebook Page.** No Page yet? `[Them]` make it by hand, guided by you click by click: **facebook.com → Menu → Page → Create new Page**, name = their brand → **Create**. You never fill in or submit that form (rule 11 below).
   2. **Instagram Professional.** `[Them]` on their phone, Instagram app → **profile → ☰ (top right) → Settings and activity → Account type and tools → Switch to professional account → Creator** (any category) → Done. Free; nothing is lost. Same menu: **Messages and story replies → Message controls → Allow access to messages** ON.
   3. **Link them.** Open **business.facebook.com** with their Page. If it shows **Connect Instagram** under the Page name, `[Them]` click it and log in to Instagram. It must then show their Instagram follower count next to the Facebook one.
   4. `[Them]` **developers.facebook.com → Get started** (they accept Meta's terms and verify their phone). If Meta says the phone number is already used, it belongs to another developer account of theirs: use that account's app instead.

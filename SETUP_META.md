@@ -8,7 +8,7 @@
 3. Choose **Creator** (or **Business**) and pick any category. It's free, and nothing about your account is lost.
 
 ## 2. Link Instagram to a Facebook Page (2 min). You:
-1. No Facebook Page yet? Go to facebook.com → **Menu** → **Page** → **Create new Page**. Use your name or brand.
+1. No Facebook Page yet? **You**, by hand: go to facebook.com → **Menu** → **Page** → **Create new Page**. Use your name or brand. (Claude never creates an account or a Page for you; it can tell you each click.)
 2. On the Page: **Settings** → **Linked accounts** → **Instagram** → **Connect account**, then log in to Instagram.
 
 ## 3. Let tools read your messages (30 sec). You:

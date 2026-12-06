@@ -60,13 +60,24 @@ SERIES = os.path.join(os.path.expanduser("~/Kamay"), "kt_series.json")
 #   words (Why/How/What...), no riddle - Yaren's rule since 8 Sept. question_line1: line 1 may ask, line 2 may not.
 # Before this, the rule was picked by folder name only (AR_ = stab), so a member could not keep her own
 # rule without editing this file, and every kit update put it back.
+# 6 Dec 2026 (kit 1.7.5): the factory build COPIES this file to ~/Kamay/ (factory/setup.sh), where
+# "three folders up" is the runner's home, not the repo - so on every cloud build hooks.json was never
+# found and a stab member got the promise rule: Yaren's factory dropped 12 of 12 hooks and built 0 clips
+# while the planner's check (which imports this file from factory/pipeline/) passed them. Look in the
+# repo wherever this copy runs: next to the file, the Actions workspace, the ~/Kamay/kt-machine link.
 def _member_rule():
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    try:
-        d = json.load(open(os.path.join(root, "my_brand", "hooks.json")))
-        return d if isinstance(d, dict) else {}
-    except (OSError, ValueError):
-        return {}
+    here = os.path.dirname(os.path.abspath(__file__))
+    roots = [os.path.dirname(os.path.dirname(here)), os.environ.get("GITHUB_WORKSPACE", ""),
+             os.path.join(here, "kt-machine"), os.getcwd()]
+    for root in roots:
+        p = os.path.join(root, "my_brand", "hooks.json") if root else ""
+        if p and os.path.isfile(p):
+            try:
+                d = json.load(open(p))
+                return d if isinstance(d, dict) else {}
+            except (OSError, ValueError):
+                return {}
+    return {}
 
 
 MEMBER = _member_rule()

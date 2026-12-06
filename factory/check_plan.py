@@ -47,6 +47,15 @@ def _core(h, b):
 # ~/Kamay. A missing font must never be able to throw away an episode's work.
 try:
     import kt_hooks
+    # SAME FONT AS THE FACTORY (6 Dec 2026, kit 1.7.5). The build measures hook width with
+    # ~/Kamay/bin/mont_black.ttf (factory/setup.sh copies it there). A member's Mac and the merge
+    # runner have no ~/Kamay, so here the width was measured in Arial Black (wider) or not at all -
+    # a check that is not the factory's check (RULE 27). Use the factory's own font file.
+    _mont = os.path.join(HERE, "assets", "mont_black.ttf")
+    if getattr(kt_hooks, "R", None) is not None and os.path.isfile(_mont) \
+            and not os.path.isfile(os.path.join(kt_hooks.R.HOME, "bin", "mont_black.ttf")) \
+            and "font_file" not in (getattr(kt_hooks.R, "STYLE", None) or {}):
+        kt_hooks.R.FONT = _mont
     _real = kt_hooks.problems
     _real(["How rich people", "actually buy houses"], "KT_TEST")     # prove it runs
 except Exception as e:

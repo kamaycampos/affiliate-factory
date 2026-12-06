@@ -1,7 +1,8 @@
 {
- "version": "1.7.4",
+ "version": "1.7.5",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.7.5: your own hook rule (my_brand/hooks.json) now works when clips are BUILT, not only when they are planned - a stab member's hooks were all dropped at build; the planner measures hook width with the factory's own font, so a too-wide hook is fixed at plan time instead of lost at build; you make every account yourself, by hand (GitHub suspends accounts made by a robot)",
   "1.7.4: Facebook comments are read reel by reel, so one unreadable reel no longer hides every keyword comment",
   "1.7.3: a Facebook keyword comment now also gets a public reply under it ('Just sent it to you - check your Messenger (Message requests)'), like Instagram, so the viewer knows where the gift is",
   "1.7.2: change ANY file of your factory and keep it - list it in my_brand/keep.json and updates never replace it (they tell you what they kept); auto_update false pauses updates",

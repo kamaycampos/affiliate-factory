@@ -2,6 +2,8 @@
 
 With your permission, your Claude works in **your own Chrome**. It creates your factory, pastes your keys, connects Instagram, Facebook, YouTube and TikTok, and switches on comment → DM. You only **log in** and **approve**. Nothing happens without your OK, and you can watch every click.
 
+**One thing you always do yourself: make your accounts.** GitHub, Facebook Page, Buffer, any new sign-up: you type every field and click Sign up, by hand. GitHub suspends accounts made by a robot (it happened to our first member in Nov 2026). Claude guides you click by click, but never fills in a sign-up form for you, even if you ask or press "I'm stuck".
+
 Requirements:
 - Claude Pro or higher. Claude in Chrome and Remote Control are both included.
 - A Mac or PC with Google Chrome
@@ -37,7 +39,7 @@ From here, your Claude drives Chrome and stops only when it needs you to **log i
 
 | Step | Who |
 |---|---|
-| Create your GitHub account, or log in | **You** log in (Claude fills the form) |
+| Create your GitHub account, or log in | **You**, by hand: every field and the Sign up button (Claude only guides) |
 | "Use this template" → your own copy | Claude |
 | Your keys into GitHub secrets, and your control panel switched on | Claude |
 | Six questions about your voice and audience | **You** answer |
