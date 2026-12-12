@@ -72,6 +72,10 @@ plan (the strongest); after that, on every clip. Every trial hook is linted like
 Instagram is not connected.
 
 ## What makes a clip worth posting (Kamay's taste, learned from real numbers)
+- **A CONCRETE THING PEOPLE SEARCH (kit 1.8.0, from KT's TikTok Studio, 12 Dec 2026).** The biggest KT TikToks were
+  found by search: "charge card vs credit card" 254K, "Forbes 400 list" 65K (26-37 s average watch). Abstract picks
+  lose the viewer at 0:02. Build each clip on a concrete, nameable subject (a card, a list, a book, a dollar figure,
+  a famous person, a this-vs-that) and say it in the hook and the caption's first line. Prefer 45-75 s.
 - **Value is the foundation.** Every clip must teach, reveal or move. Controversy, intrigue and a sharp hook multiply value; they never replace it.
 - **THE FIRST 3 SECONDS DECIDE EVERYTHING. Read `shared/FIRST_3_SECONDS.md` before you choose a
   single clip.** Kamay, 30 Sept: "what really determines if a clip goes viral it really is the FIRST

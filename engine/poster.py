@@ -421,6 +421,18 @@ def caption_for(platform, caption, brand="", keyword="", ask="", variant=None):
     while body and not body[-1].strip():
         body.pop()
 
+    # TIKTOK GETS THE STORY AND THE HASHTAGS, NOTHING ELSE (kit 1.8.0, 12 Dec 2026, from the live KT account).
+    # Measured on 97 KT TikToks: in the same weeks, posts WITHOUT "Comment X to get access" got 4-5x more
+    # views; nothing answers a TikTok comment (the DM bot is Instagram/Facebook only); 32 posts with the ask
+    # drew 1 comment. A reward nobody delivers is what TikTok's engagement rule targets. The two biggest KT
+    # TikToks (254K, 65K) carried the story + hashtags only. Instagram/Facebook asks are unchanged.
+    # Yaren's AR keeps her own captions. Repo variable TIKTOK_ASK=on brings the old ask back.
+    if (platform == "tiktok" and cred_prefix(brand) != "AR"
+            and os.environ.get("TIKTOK_ASK", "off").lower() != "on"):
+        words = [w for l in tags for w in l.split() if w.startswith("#")][:5]
+        out = [soften(l) for l in body] + ([""] + [" ".join(words)] if words else [])
+        return with_disclosure("\n".join(out).strip())
+
     (url,), missing = _cfg("OFFER_URL", brand=brand)
     if missing:
         # An unfenced brand falls back to the default; a fenced one gets none.

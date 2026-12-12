@@ -1,7 +1,8 @@
 {
- "version": "1.7.9",
+ "version": "1.8.0",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.8.0: TikTok posts carry the story + hashtags only (no 'Comment X' ask nobody answers there: 4-5x more views on KT without it; TIKTOK_ASK=on brings it back); never two TikToks within 90 min; the planner picks concrete subjects people search",
   "1.7.9: newest caption and render engine from the live accounts, installed by itself (kt_align.py, kt_cover.py, kt_label.py, kt_layout.py, kt_qc.py, kt_render.py, kt_textsafe.py, vsc_v2_onscreen.py)",
   "1.7.8: more fresh episodes - Kevin's 8-20 minute HD shows are stocked too (the pilot ran out of new long shows and planned only 2 clips); the planner spends far fewer Claude turns (never reads code, reads each doc once, checks all plans in one go); the original now sends its newest engine to every copy by itself (engine_sync)",
   "1.7.7: a Facebook keyword comment your Page already answered (Meta's own comment rule, or you by hand) is never DMed a second time - the bot now reads the replies under each Facebook comment",

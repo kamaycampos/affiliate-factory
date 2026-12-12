@@ -60,6 +60,7 @@ LOG_ASSET = "posted_log.txt"
 # than 36 h is let go instead of eating the next day. Buffer posts count too (tiktok_buffer_at).
 TT_DAY = int(os.environ.get("TT_DAY_MAX", "5"))
 TT_STALE_H = int(os.environ.get("TT_STALE_HOURS", "36"))
+TT_GAP_MIN = int(os.environ.get("TT_GAP_MIN", "90"))
 
 
 def tt_used(man, acct):
@@ -76,7 +77,14 @@ def tt_capped(man, clip):
     import poster                                           # noqa: E402
     if "tiktok" in poster.uploadpost_platforms(poster.brand_of(clip)):
         return False
-    return tt_used(man, poster.cred_prefix(poster.brand_of(clip))) >= TT_DAY
+    acct = poster.cred_prefix(poster.brand_of(clip))
+    if tt_used(man, acct) >= TT_DAY:
+        return True
+    # NEVER TWO TIKTOKS CLOSE TOGETHER (kit 1.8.0, from KT 12 Dec 2026): KT posts with another TikTok within
+    # 1 h got median 64 views against 229 for spaced ones. The next one waits until the last is TT_GAP_MIN old.
+    since = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(time.time() - TT_GAP_MIN * 60))
+    return any(max(c.get("tiktok_at") or "", c.get("tiktok_buffer_at") or "") >= since
+               and poster.cred_prefix(poster.brand_of(c)) == acct for c in man["clips"])
 
 
 def tt_stamp(c, status):
