@@ -1,7 +1,8 @@
 {
- "version": "1.7.8",
+ "version": "1.7.9",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.7.9: newest caption and render engine from the live accounts, installed by itself (kt_align.py, kt_cover.py, kt_label.py, kt_layout.py, kt_qc.py, kt_render.py, kt_textsafe.py, vsc_v2_onscreen.py)",
   "1.7.8: more fresh episodes - Kevin's 8-20 minute HD shows are stocked too (the pilot ran out of new long shows and planned only 2 clips); the planner spends far fewer Claude turns (never reads code, reads each doc once, checks all plans in one go); the original now sends its newest engine to every copy by itself (engine_sync)",
   "1.7.7: a Facebook keyword comment your Page already answered (Meta's own comment rule, or you by hand) is never DMed a second time - the bot now reads the replies under each Facebook comment",
   "1.7.6: FACEBOOK REELS SEEN BY EVERYONE - your Meta app must be Live, not Development (in Development Meta shows your Facebook reels only to you). Set up before 6 Dec 2026? Tell your Claude: facebook live (2 minutes)",
@@ -28,5 +29,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.7.8"
+ "old_workflows_ok": "1.7.9"
 }

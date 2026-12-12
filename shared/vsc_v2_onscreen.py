@@ -19,10 +19,20 @@ FF = os.path.expanduser("~/Kamay/bin/ffmpeg")
 WH = os.path.expanduser("~/Kamay/whisper.cpp/build/bin/whisper-cli")
 MD = os.path.expanduser("~/Kamay/whisper.cpp/models/ggml-small.en.bin")
 SAMPLES = 12
+HALLUCINATED = {"thank you", "thank you very much", "thanks for watching", "thank you for watching",
+                "you", "bye", "thank you so much", "thanks"}
 
 
 def nm(w):
     return re.sub(r"[^a-z0-9']", "", w.lower())
+
+
+def _near(w, shown):
+    """A heard word matches what was on screen, allowing for a word clipped at the read's edge."""
+    for s in shown:
+        if w == s or (len(s) > 2 and (w in s or s in w)) or (len(w) > 3 and len(s) > 3 and w[:3] == s[:3]):
+            return True
+    return False
 
 
 def check(mp4, n=SAMPLES, seed=7):
@@ -49,15 +59,29 @@ def check(mp4, n=SAMPLES, seed=7):
         heard = [nm(w) for w in re.sub(r"\[.*?\]|\(.*?\)", " ", r).split() if nm(w)]
         if not heard:
             continue
+        # WHISPER INVENTS WORDS IN A PAUSE (4 Nov 2026, THE-JUDGE-DODGED-PRISON in look E): a 1.2s
+        # read of the quiet after "Watch." came back "thank you very much" - its best-known
+        # hallucination - and marked a correct caption wrong. Such a read says nothing.
+        if " ".join(heard) in HALLUCINATED:
+            continue
         on = [c for c in caps if c[0] <= t < c[1]]
         if not on:
             continue
-        # the word may straddle the change, so the neighbours count too
-        i = caps.index(on[0])
+        # the word may straddle the change, so the neighbours count too - by TIME, not by caption
+        # count (4 Nov 2026): one caption either side was ~15 words for 5-word captions and ~7 for
+        # look E's 2-3 word ones, so a correctly timed look E clip failed (5 of 8). What was on
+        # screen from 1.0s before to 1.4s after the moment (the 1.2s read) is the same for any look.
         shown = set()
-        for c in caps[max(0, i - 1):i + 2]:
-            shown |= {nm(w) for w in c[2].split()}
-        if heard[0] in shown or (len(heard) > 1 and heard[1] in shown):
+        for c in caps:
+            if c[1] > t - 1.0 and c[0] < t + 1.4:
+                shown |= {nm(w) for w in c[2].split()}
+        # A 1.2s read cuts words at its edges (10 Nov 2026, LIBERACE held at 8 of 12 for a correct
+        # caption): "1940" for "1948.", "national" for "international", a lone "a". A clipped word is
+        # still the word: match by containment (3+ letters) or a shared 3-character start, over
+        # the first three heard words; a read of only one- or two-letter words says nothing.
+        if not [w for w in heard if len(w) > 2]:
+            continue
+        if any(_near(w, shown) for w in heard[:3] if len(w) > 2):
             hit += 1
         else:
             miss += 1
