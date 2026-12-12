@@ -101,7 +101,9 @@ def main():
         if os.path.exists(fp):
             listed |= {x["id"] for x in json.load(open(fp))["episodes"]}
     vid_of = lambda u: (re.search(r"/(v[a-z0-9]+)-", u) or [None, ""])[1]
-    floor = lambda u, e: 180 if vid_of(u) in listed or vid_of(u) in fresh else 1200
+    # HIS SHORT HD SHOWS COUNT TOO (kit 1.7.8, 12 Dec 2026): the 20-min floor refused Kevin's 8-20 min 1080p
+    # uploads once every long show was mined, and the pilot planned 2 clips from leftovers. 1080p+ needs 8 min.
+    floor = lambda u, e: 180 if vid_of(u) in listed or vid_of(u) in fresh else (480 if e["height"] >= 1080 else 1200)
     pick = [(u, e) for u, e in sorted(cat.items(), key=lambda x: x[1]["date"], reverse=True)
             if not e["short"] and e["dur"] >= floor(u, e) and e["height"] >= 1080
             and u not in have and norm(e["title"])[:40] not in used]
