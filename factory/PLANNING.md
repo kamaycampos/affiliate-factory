@@ -1,6 +1,6 @@
 # Weekly clip planning - the playbook (for the scheduled cloud agent)
 
-> **TOKEN RULE - EVERY TURN SPENDS KAMAY'S WEEKLY CLAUDE LIMIT (12 Dec 2026).** A run that hit the limit 8-11 Dec
+> **TOKEN RULE - EVERY TURN SPENDS YOUR WEEKLY CLAUDE LIMIT (12 Dec 2026).** A run that hit the limit 8-11 Dec
 > stopped ALL planning for 3 days. The 12 Dec run on the pilot account read ~100K tokens (7 docs, check_plan.py's source, six whole
 > transcripts) for 2 clips. So: (1) never read a .py file - `check_plan.py` prints every problem, fix what it prints;
 > (2) read each doc once and only the ones this playbook names for the step you are on; (3) read a transcript's
