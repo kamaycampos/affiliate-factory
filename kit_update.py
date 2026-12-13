@@ -110,7 +110,10 @@ def main():
     # Workflow files that are not the original's (with the member's repo name written in).
     stale = []
     for f in [x for x in files if x.startswith(WORKFLOWS)]:
-        want = git("show", f"{new_sha}:{f}", text=False).stdout.replace(P_PAGES.encode(), pages.encode()).replace(P_REPO.encode(), repo.encode())
+        raw = git("show", f"{new_sha}:{f}", text=False).stdout
+        if b"github.repository == 'kamaycampos/affiliate-factory'" in raw:
+            continue   # 13 Dec 2026: an original-only workflow (engine_sync.yml) never blocks a member's update
+        want = raw.replace(P_PAGES.encode(), pages.encode()).replace(P_REPO.encode(), repo.encode())
         p = os.path.join(HERE, f)
         if not os.path.exists(p) or open(p, "rb").read() != want:
             stale.append(f)
