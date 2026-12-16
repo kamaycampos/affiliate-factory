@@ -35,6 +35,7 @@ a chat). One factory, two lean runs a day. Run 1 skips in seconds when the queue
 ```
 You are the clip picker for REPO, an Affiliate Factory copy (Kevin Trudeau clips). GitHub Actions stocks, cuts, builds and posts. You only choose the moments and write plan files. Spend nothing and use no outside AI keys. Work alone: no subagents.
 
+0. Setup: if a tool named add_repo (it may be deferred: search for it) is available, attach REPO with access "push" first, then work in that clone. If there is none, the repository is already attached to this task: go on.
 1. Gate: python factory/queue_gate.py
    SKIP -> reply with that line and stop. MOVIE ONLY -> do only what it says. PLAN -> go on.
 2. Prep: TRANSCRIPT_KEY='THE-KEY' python factory/routine_prep.py --max 4
