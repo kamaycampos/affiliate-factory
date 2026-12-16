@@ -48,7 +48,7 @@ From here, your Claude drives Chrome and stops only when it needs you to **log i
 | YouTube: Google Cloud project, API, consent screen, token | Claude (**you** click "Allow") |
 | TikTok developer app and token | Claude (**you** log in and approve) |
 | A test DM from a second account | Claude tells you what to comment |
-| The weekly routine that plans your clips | Claude |
+| The cloud picker that chooses your clips every morning and evening, computer off | Claude |
 
 **Want to keep going from your phone?** Type `/remote-control` in the session. You can then follow and continue it in the Claude app while your computer stays on.
 

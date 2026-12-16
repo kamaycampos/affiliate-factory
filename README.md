@@ -35,7 +35,7 @@ That's it. After that, these words run your factory:
 
 | You type | What happens |
 |---|---|
-| `plan` | Claude reads new episodes and chooses this week's clips in your voice |
+| `plan` | Claude chooses clips now. It already does it by itself every morning and evening, in the cloud, even with your computer off |
 | `clips` | What got made, with captions ready to copy |
 | `report` | What's winning, what's not, and what to change next week |
 | `post` | Switch on autopilot, one platform at a time |

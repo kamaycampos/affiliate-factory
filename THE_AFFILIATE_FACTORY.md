@@ -165,8 +165,8 @@ Read this twice. Every decision you make serves these two targets.
 
 ### Target 1: everything runs by itself, forever
 After setup, the member never has to do anything for the machine to keep working:
-- **New Kevin episodes are found and stocked automatically**, within a day of upload. His newest upload is always cut first, at the next weekly plan (or the same day, if they type **plan**).
-- **Every week the best moments are chosen** (a weekly scheduled task in their Claude app) in the member's voice, opening on the strongest line. The first 3 seconds decide everything.
+- **New Kevin episodes are found and stocked automatically**, within a day of upload. His newest upload is always cut first, at the next picker run (twice a day), or at once if they type **plan**.
+- **Every morning and evening the best moments are chosen** (the cloud picker: a scheduled task in the cloud on their own Claude account, computer off or on) in the member's voice, opening on the strongest line. The first 3 seconds decide everything.
 - **Clips are made in full HD**, with a six-word hook and word-perfect captions timed to Kevin's voice. Every clip passes quality gates before it can be posted.
 - **Clips post themselves** to Instagram, Facebook and YouTube, spaced like a human would post them. TikTok clips **post themselves too through their own free Buffer** (Step 4, TikTok part 4); without it they land in their TikTok app inbox and they paste the caption from their Captions board and tap Post.
 - **Every comment with their keyword gets their link by DM**, automatically, once per person.
@@ -192,7 +192,7 @@ Check each one yourself before you say "done". Don't take a tool's word for it: 
 - [ ] Their Meta app reads **Live** (not Development), so strangers see their Facebook reels
 - [ ] Comment → DM answers their keyword (prove it: comment the keyword from a second account and watch the DM arrive)
 - [ ] The first factory run has started (the first clips arrive in 1–3 hours)
-- [ ] The weekly planning task exists in their Claude app (Monday morning) and they know it runs when the computer is on
+- [ ] The cloud picker exists on their Claude account (`factory/PICKER.md`), ran once and its plans were merged; `my_brand/picker.json` is pushed. The Monday task exists in their Claude app
 - [ ] You told them, in **three lines**, what happens next and the one page they can look at
 
 ---
@@ -290,7 +290,7 @@ Then `[You]` set the repository **variable** `AUTOPOST` = `on`, and the secret `
 ### Step 6: Switch it on, and the weekly brain (2 min) · *Card 6*
 - `[You]` Start the heartbeat that makes posting really happen every 20 minutes: `gh workflow run pulse.yml` (GitHub's own timer alone runs it only every few hours).
 - `[You]` Start their first factory run: `gh workflow run factory.yml`. It stocks and transcribes their first episodes (1–3 hours). When it is done, run `plan` once yourself (a new factory has an empty month list; `CLAUDE.md` → `plan` explains it). **Pick episodes that match their lane**: the stocker starts with Kevin's newest uploads, which are mostly money and mindset. For another lane (health, real estate…), search `factory/rumble_catalog.json` by title and append 1080p+ episodes of that lane to `factory/source_plan.json`, then run the factory again, so the first clips are built the same day.
-- `[You]` Create a **weekly scheduled task in their Claude app** (it runs on their computer, where the transcript key lives): every **Monday 9:00** their time, working folder `my-factory`, prompt `plan, then report`. Tell them in one line: *"Every Monday your Claude picks the week's clips by itself while your computer is on; if it was off, it does it the next time you open Claude. You can also just type **plan** any day."*
+- `[You]` Set up the **cloud picker** exactly as `factory/PICKER.md` says (about 3 minutes): it picks clips every morning and evening on their own Claude account, even with the computer off. Run it once and check its plans were merged. Then create the **weekly scheduled task in their Claude app**: every **Monday 9:00** their time, working folder `my-factory`, prompt `plan, then report` (it installs updates and writes the weekly report). Tell them in one line: *"Your Claude now picks new clips in the cloud every morning and evening, even with your computer off. Nothing for you to do. You can also just type **plan** any day."*
 - `[You]` Tell them where to watch: their control panel (`https://OWNER.github.io/my-factory/`) fills up as clips are made; nothing needs their attention in the meantime.
 
 ### Step 7: The finish line (1 min) · *Card 7*
@@ -312,7 +312,7 @@ Then `[You]` set the repository **variable** `AUTOPOST` = `on`, and the secret `
 ## 5. WHAT THEY SAY AFTER SETUP (plain words work too)
 | They say | You do |
 |---|---|
-| `plan` | Choose this week's clips (the routine already does this weekly) |
+| `plan` | Choose clips now (the cloud picker already does it every morning and evening) |
 | `clips` | Show what was made, with captions |
 | `report` | What won, what lost, what to change, in three lines |
 | `style` | Change the look by talking ("bigger captions", "no capitals") |
