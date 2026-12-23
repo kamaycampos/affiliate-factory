@@ -35,7 +35,8 @@ That's it. After that, these words run your factory:
 
 | You type | What happens |
 |---|---|
-| `plan` | Claude reads new episodes and chooses this week's clips in your voice |
+| `plan` | Claude chooses clips by hand now (GitHub already picks every 6 hours, computer off) |
+| `picker key` | Set up or replace the free clip picker's Google key |
 | `clips` | What got made, with captions ready to copy |
 | `report` | What's winning, what's not, and what to change next week |
 | `post` | Switch on autopilot, one platform at a time |

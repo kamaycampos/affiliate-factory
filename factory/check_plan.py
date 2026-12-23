@@ -71,6 +71,16 @@ except Exception:
     _STAB = False
 
 
+
+# ONE PLAIN SENTENCE (16 Dec 2026, Kamay on "Never miss / 30 people, one week": "one of the worst hooks").
+# factory/hook_sense.py lists the bad shapes (kit 1.9.0, from the live accounts). Never a crash: no module, no check.
+try:
+    import hook_sense as _sense
+except Exception as _e:
+    _sense = None
+    print(f"(hook_sense unavailable: {type(_e).__name__})")
+
+
 def lint(h, b):
     if _real is None:
         return _core(h, b)
@@ -291,6 +301,11 @@ for path in sys.argv[1:]:
         if not re.fullmatch(r"[A-Z0-9]+(-[A-Z0-9]+)*", s): errs.append(f"{s}: slug must be UPPER-DASHED")
         if not MIN_LEN <= d <= MAX_LEN: errs.append(f"{s}: length {d:.0f}s outside {MIN_LEN:.0f}-{MAX_LEN:.0f}")
         for e in lint(c.get("hook") or [], b): errs.append(f"{s}: hook - {e}")
+        if _sense:
+            try:
+                for _e in _sense.problems(c.get("hook") or []): errs.append(f"{s}: hook - {_e}")
+            except Exception as _e2:
+                print(f"(hook_sense failed on {s}: {type(_e2).__name__})")
         # EVERY CLIP IS ONE PEOPLE SEND (3 Nov 2026, VIRALITY.md): who sends it to whom, and why.
         if len(str(c.get("send") or "").split()) < 6:
             errs.append(f"{s}: missing \"send\" - one line: who sends this to whom, why, and its "

@@ -1,7 +1,8 @@
 {
- "version": "1.8.0",
+ "version": "1.9.0",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.9.0: THE FREE CLIP PICKER, 24/7 - GitHub picks your clips every 6 hours with your computer off, the same picker the live accounts run (your own free Google AI Studio key, no card: tell your Claude 'picker key'); hooks must be one plain sentence a stranger understands (6 bad shapes refused) and only the speaker's own words; health-word hooks dropped and replaced; Instagram stories only for reels past 2,000 views; Instagram duplicate check fixed (clips were marked posted without reaching Instagram); Buffer is asked again about TikTok posts it had not confirmed",
   "1.8.0: TikTok posts carry the story + hashtags only (no 'Comment X' ask nobody answers there: 4-5x more views on KT without it; TIKTOK_ASK=on brings it back); never two TikToks within 90 min; the planner picks concrete subjects people search",
   "1.7.9: newest caption and render engine from the live accounts, installed by itself (kt_align.py, kt_cover.py, kt_label.py, kt_layout.py, kt_qc.py, kt_render.py, kt_textsafe.py, vsc_v2_onscreen.py)",
   "1.7.8: more fresh episodes - Kevin's 8-20 minute HD shows are stocked too (the pilot ran out of new long shows and planned only 2 clips); the planner spends far fewer Claude turns (never reads code, reads each doc once, checks all plans in one go); the original now sends its newest engine to every copy by itself (engine_sync)",
@@ -30,5 +31,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.8.0"
+ "old_workflows_ok": "1.9.0"
 }

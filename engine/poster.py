@@ -34,7 +34,11 @@ import time
 import requests
 
 T = 120
-STORIES_ON = os.environ.get("KT_STORIES", "1") != "0"
+# STORIES ONLY FOR WINNERS (17 Dec 2026, Kamay: "Yes, switch it"). Ten auto clips a day in his stories
+# taught people to tap past them, so the one story with the free-call link got skipped too. A reel no
+# longer goes to stories when it posts; measure.py shares it once it passes 2,000 Instagram views.
+# KT_STORIES=1 brings back the old story-on-every-post.
+STORIES_ON = os.environ.get("KT_STORIES", "0") == "1"
 CHUNK = 60 * 1024 * 1024          # TikTok caps a chunk at 64MB
 
 
@@ -1138,6 +1142,52 @@ def _buffer_gql(key, q, v=None):
     return _j(r)
 
 
+def buffer_settle(clips):
+    """BUFFER'S LATE ANSWER (17 Dec 2026). A TikTok Buffer had not shown live after 4 minutes kept
+    "processing via Buffer" for good - nobody looked again, so a post Buffer later refused stayed
+    invisible. Each run asks Buffer once (one call per account) about those clips, up to 6 times
+    each: live -> posted with its link; refused -> back to the normal TikTok retry. Returns how
+    many clips changed."""
+    import re as _re
+    waiting = [c for c in clips
+               if str((c.get("status") or {}).get("tiktok", "")).startswith("processing via Buffer")
+               and c.get("buffer_checks", 0) < 6]
+    changed = 0
+    by = {}
+    for c in waiting:
+        by.setdefault(_buf_prefix(c), []).append(c)
+    q = """query($o:OrganizationId!,$c:ChannelId!){ posts(first:50, input:{ organizationId:$o
+           filter:{ channelIds:[$c] } }) { edges { node { id status externalLink error { message } } } } }"""
+    for p, cs in by.items():
+        key, chan, org = (os.environ.get(p + k, "").strip() for k in ("BUFFER_API_KEY", "BUFFER_TIKTOK_CHANNEL", "BUFFER_ORG_ID"))
+        if not (key and chan and org):
+            continue
+        try:
+            nodes = {e["node"]["id"]: e["node"] for e in
+                     ((_buffer_gql(key, q, {"o": org, "c": chan}).get("data") or {}).get("posts") or {}).get("edges", [])}
+        except Exception as e:
+            print(f"  buffer settle: {type(e).__name__}: {str(e)[:120]}", flush=True)
+            continue
+        for c in cs:
+            m = _re.search(r"Buffer post (\w+)", c["status"]["tiktok"])
+            n = nodes.get(m.group(1)) if m else None
+            c["buffer_checks"] = c.get("buffer_checks", 0) + 1
+            changed += 1
+            if n and n.get("status") == "sent" and n.get("externalLink"):
+                c["status"]["tiktok"] = "posted"
+                c.setdefault("links", {})["tiktok"] = n["externalLink"]
+                print(f"  buffer settle: {c['file']} is live on TikTok", flush=True)
+            elif n and n.get("status") == "error":
+                msg = ((n.get("error") or {}).get("message") or "")[:100]
+                c["status"]["tiktok"] = f"Buffer refused it later ({msg}) - sending again"
+                c["tiktok_retry"] = True
+                print(f"  buffer settle: {c['file']} refused by Buffer - {msg}", flush=True)
+            elif c["buffer_checks"] >= 6:
+                c["status"]["tiktok"] = c["status"]["tiktok"].replace(
+                    "not confirmed live after 4 min", "Buffer never confirmed it live (checked 6 times)")
+    return changed
+
+
 def _buffer_upload(key, org, path):
     """Upload a file to Buffer (tus) and return the asset id, or raise."""
     import base64
@@ -1345,15 +1395,22 @@ def already_on_instagram(caption, brand=""):
     (ig, tok), missing = _cfg("IG_USER_ID", "IG_ACCESS_TOKEN", brand=brand)
     if missing or not caption:
         return None                      # cannot tell - do not claim either way
-    lines = body_lines(caption)
+    # THE NEEDLE IS THE CLIP'S OWN WORDS (17 Dec 2026). It was the first 45 characters of the first
+    # line body_lines kept - and that was the "Want the full recipe? Comment WISH ..." ask (it does not
+    # START with "Comment") on KT, or "On the Kevin Trudeau Show, Kevin Trudeau poin..." on WB, both
+    # shared by many clips. Any earlier reel matched, the clip was marked "posted" and never reached
+    # Instagram (the Bruce Lee clip, 17 Dec, carried the cursive reel's link). Now: the caption's text
+    # without the comment ask, links or hashtags, first 100 characters - one clip's words.
+    lines = [l for l in body_lines(caption)
+             if not ("comment" in l.lower() and any(q in l for q in '"\u201c\u201d'))]
     if not lines:
         return None
-    needle = lines[0][:45].lower()
-    if len(needle) < 12:
+    needle = " ".join(lines)[:100].lower()
+    if len(needle) < 30:
         return None
     try:
         for m in recent_instagram(tok, ig):
-            if needle in (m.get("caption") or "").lower():
+            if needle in " ".join((m.get("caption") or "").split()).lower():
                 return m.get("permalink") or "already posted"
     except Exception:
         return None
