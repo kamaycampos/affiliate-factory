@@ -110,13 +110,17 @@ def winner_stories(clips, dry=False):
     if dry:
         return [c["file"] for c in due]
     import poster                                             # noqa: E402
-    import media_store                                        # noqa: E402
     repo = os.environ.get("GH_REPO") or os.environ.get("GITHUB_REPOSITORY", "")
+    try:                                                      # the live accounts roll releases over (media_store)
+        import media_store                                    # noqa: E402
+    except ImportError:                                       # kit 1.9.0: a copy keeps one release, 'media'
+        media_store = None
     man = json.load(open(STATE))
     byfile = {c["file"]: c for c in man.get("clips", [])}
     done = []
     for c in due[:3]:                          # at most 3 a pass
-        url = media_store.url(repo, media_store.tag_for(c["file"]), c["file"])
+        url = (media_store.url(repo, media_store.tag_for(c["file"]), c["file"]) if media_store else
+               f"https://github.com/{repo}/releases/download/{os.environ.get('MEDIA_TAG', 'media')}/" + c["file"].replace("/", "--"))
         try:
             res = poster.instagram_story(None, url, c)
         except Exception as e:
