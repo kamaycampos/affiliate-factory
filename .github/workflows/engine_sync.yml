@@ -4,8 +4,12 @@
 # nothing is released and an issue says why. Each member's kit_update.yml installs a release within hours.
 name: engine-sync
 on:
-  schedule: [{ cron: "17 */6 * * *" }]
+  # every 2 h: GitHub skips scheduled runs when it is busy (28 Dec: the 12:17 run never started), so more chances
+  schedule: [{ cron: "17 */2 * * *" }]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [kit_sync.py, kit_test.py, engine_sync.py, ".github/workflows/engine_sync.yml", "kit_sync/**"]
 permissions:
   contents: write
   issues: write

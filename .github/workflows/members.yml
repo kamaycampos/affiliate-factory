@@ -2,7 +2,11 @@
 # ("Member: <owner>/<repo>" issues) and writes members.json + MEMBERS.md (kit version, last post). Free.
 name: members
 on:
-  schedule: [{ cron: "41 11 * * *" }]
+  # every 6 h (28 Dec: the daily 11:41 run never started - GitHub skips scheduled runs when busy)
+  schedule: [{ cron: "41 */6 * * *" }]
+  push:
+    branches: [main]
+    paths: [members.py, ".github/workflows/members.yml"]
   workflow_dispatch:
   issues: { types: [opened, closed, reopened] }
 permissions:
