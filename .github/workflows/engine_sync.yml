@@ -41,7 +41,10 @@ jobs:
           if git diff --cached --name-only | grep -qx KIT.json; then
             msg="$(python3 -c "import json;print(json.load(open('KIT.json'))['changes'][0][:300])")"
           else msg="kit_sync: state"; fi
-          git commit -q -m "$msg" && git push -q origin HEAD:main
+          git commit -q -m "$msg"
+          # another job (the members list) may have pushed meanwhile (28 Dec: a passed run was lost to that)
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          echo "push failed after 4 tries" > /tmp/kit_test.txt; exit 1
       - name: Tell someone (fixes waiting for a hand port)
         if: success() && steps.sync.outputs.new_pending != '' && steps.sync.outputs.new_pending != '0'
         env: { GH_TOKEN: "${{ github.token }}" }
