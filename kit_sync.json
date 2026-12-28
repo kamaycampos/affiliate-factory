@@ -1,0 +1,49 @@
+{
+ "sources": [
+  {
+   "name": "kt",
+   "repo": "kamaycampos/kt-machine",
+   "sha": "c955c874dff45c89a62847b6aed6e774737748f4",
+   "since": "2026-12-25"
+  },
+  {
+   "name": "wb",
+   "repo": "kamaycampos/wb-factory",
+   "sha": "981f70197ad4647c2743cde73b0a0d5ce5d165f0",
+   "since": "2026-12-25"
+  }
+ ],
+ "allow": [
+  "9b17c56",
+  "6952ad7"
+ ],
+ "never": [
+  "1b1a2cb",
+  "8d78afa",
+  "d4ca745",
+  "24da35a",
+  "ca2e963",
+  "75605d3",
+  "a54a9a4"
+ ],
+ "pending": [],
+ "whole": [
+  "factory/gh_planner.py",
+  "factory/hook_spoken.py",
+  "factory/hot_topics.py",
+  "factory/kt_lane.py",
+  "factory/money_score.py",
+  "factory/hook_sense.py",
+  "factory/queue_gate.py",
+  "factory/routine_prep.py",
+  "factory/rumble_stock.py",
+  "factory/pipeline/kt_payoff.py",
+  "factory/pipeline/kt_batch_build.py",
+  "tiktok_stats.py"
+ ],
+ "last_run": "2026-12-28T01:50Z",
+ "last_applied": [
+  "wb 9b17c56e9a WB hooks may open with any of Kevin's own words (Kamay's yes 27 Dec): my_brand/hooks.json any_open; still only his words",
+  "wb b9daa39228 Facebook views are measured (the call only asked for likes and comments)"
+ ]
+}
