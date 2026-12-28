@@ -1,12 +1,14 @@
-# THE LIVE ACCOUNTS' ENGINE REACHES EVERY MEMBER BY ITSELF (12 Dec 2026). Original repo only:
-# every 6 h, engine_sync.py copies kt-machine's newer shared/ engine here and bumps KIT.json;
-# each member's kit_update.yml then installs that version within a few hours. 0 Claude tokens.
+# EVERY SHARED FIX REACHES EVERY MEMBER BY ITSELF (12 Dec 2026, widened 28 Dec 2026). Original repo only:
+# every 6 h, engine_sync.py copies kt-machine's newer shared/ engine and kit_sync.py carries every other shared
+# fix from the live factories (kt-machine, wb-factory) into this kit. kit_test.py must pass on a fresh copy, or
+# nothing is released and an issue says why. Each member's kit_update.yml installs a release within hours.
 name: engine-sync
 on:
   schedule: [{ cron: "17 */6 * * *" }]
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency: { group: engine-sync, cancel-in-progress: false }
 jobs:
   sync:
@@ -17,12 +19,35 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q numpy pillow opencv-python-headless && (pip install -q -r requirements.txt || true)
-      - run: python3 engine_sync.py
-      - name: Publish the new kit version
+      - run: git config user.name "affiliate-factory" && git config user.email "affiliate-factory@users.noreply.github.com"
+      - name: Engine (shared/, whole files)
+        run: python3 engine_sync.py
+      - name: Every other shared fix (as patches)
+        id: sync
+        run: python3 kit_sync.py
+      - name: Test on a fresh copy
+        id: test
         run: |
           git diff --quiet && { echo "nothing new"; exit 0; }
-          git config user.name "affiliate-factory"
-          git config user.email "affiliate-factory@users.noreply.github.com"
-          git add shared KIT.json
-          git commit -q -m "$(python3 -c "import json;print(json.load(open('KIT.json'))['changes'][0])")"
-          git push -q origin HEAD:main
+          python3 kit_test.py > /tmp/kit_test.txt 2>&1; rc=$?; cat /tmp/kit_test.txt; exit $rc
+      - name: Publish (only after the test passed)
+        run: |
+          git diff --quiet && exit 0
+          git add -A -- . ':!**/__pycache__'
+          if git diff --cached --name-only | grep -qx KIT.json; then
+            msg="$(python3 -c "import json;print(json.load(open('KIT.json'))['changes'][0][:300])")"
+          else msg="kit_sync: state"; fi
+          git commit -q -m "$msg" && git push -q origin HEAD:main
+      - name: Tell someone (fixes waiting for a hand port)
+        if: success() && steps.sync.outputs.new_pending != '' && steps.sync.outputs.new_pending != '0'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh issue create -t "Kit sync: ${{ steps.sync.outputs.new_pending }} shared fix(es) need a hand port" -F /tmp/kit_sync_pending.md || true
+      - name: Tell someone (test failed - nothing released, nothing marked done)
+        if: failure()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git checkout -- . && git clean -fdq
+          [ -n "$(gh issue list --state open --search 'Kit sync stopped in:title' --json number -q '.[].number')" ] && exit 0
+          { echo "The sync or kit_test.py failed after taking the live accounts' newest fixes, so no version went out and the fixes stay unmarked (the next run tries again). Last lines:"; echo '```'; tail -40 /tmp/kit_test.txt 2>/dev/null; echo '```'; echo "Run kit_sync.py and kit_test.py locally, port what broke, release by hand."; } > /tmp/body.md
+          gh issue create -t "Kit sync stopped, nothing released" -F /tmp/body.md || true

@@ -180,17 +180,32 @@ def main():
     open(STATE, "a").write("\n")
     if applied or whole_changed:
         k = json.load(open(os.path.join(HERE, "KIT.json")))
+        head = json.loads(sh("git", "show", "HEAD:KIT.json").stdout or "{}").get("version", k["version"])
         a, b, n = (int(x) for x in k["version"].split("."))
-        k["version"] = f"{a}.{b}.{n + 1}"
+        bumped = k["version"] != head            # engine_sync.py already made this run's version
+        if not bumped:
+            k["version"] = f"{a}.{b}.{n + 1}"
         k["old_workflows_ok"] = k["version"]     # code only, never a workflow
         line = "; ".join(re.sub(r"\s*\((Kamay|his)[^)]*\)", "", c["subject"]) for c in applied)
         if whole_changed:
             line = (line + "; " if line else "") + "newest from the live accounts: " + ", ".join(os.path.basename(f) for f in whole_changed)
-        k["changes"].insert(0, f"{k['version']}: from the live accounts, installed by itself: {line}"[:1500])
+        if bumped:
+            k["changes"][0] = (k["changes"][0] + "; " + line)[:1800]
+        else:
+            k["changes"].insert(0, f"{k['version']}: from the live accounts, installed by itself: {line}"[:1500])
         open(os.path.join(HERE, "KIT.json"), "w").write(json.dumps(k, indent=1, ensure_ascii=False) + "\n")
         print(f"KIT {k['version']} ready ({len(applied)} fixes)")
+    fresh = [p for p in pending if (p["repo"], p["sha"]) not in old]
     if pending:
         print(f"{len(pending)} shared fix(es) need a hand port (kit_sync.json pending)")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+            o.write(f"new_pending={len(fresh)}\n")
+        if fresh:
+            open(os.path.join(tempfile.gettempdir(), "kit_sync_pending.md"), "w").write(
+                "These fixes were made in both live factories (or listed as shared) but do not fit the kit's copy, "
+                "so they were NOT released. Port each by hand, then remove it from `pending` in kit_sync.json.\n\n"
+                + "\n".join(f"- {p['repo']} `{p['sha']}` {p['subject']} ({', '.join(p['files'])}): {p['why']}" for p in fresh))
     return 0
 
 
