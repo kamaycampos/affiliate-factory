@@ -1,0 +1,29 @@
+# THE MEMBERS LIST (28 Dec 2026). Original repo only: every day, members.py reads each factory that signed in
+# ("Member: <owner>/<repo>" issues) and writes members.json + MEMBERS.md (kit version, last post). Free.
+name: members
+on:
+  schedule: [{ cron: "41 11 * * *" }]
+  workflow_dispatch:
+  issues: { types: [opened, closed, reopened] }
+permissions:
+  contents: write
+  issues: read
+concurrency: { group: members, cancel-in-progress: false }
+jobs:
+  list:
+    if: github.repository == 'kamaycampos/affiliate-factory'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Read every member factory
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: python3 members.py
+      - name: Save the list
+        run: |
+          git diff --quiet -- members.json MEMBERS.md && git ls-files --error-unmatch members.json >/dev/null 2>&1 && exit 0
+          git config user.name "affiliate-factory"; git config user.email "affiliate-factory@users.noreply.github.com"
+          git add members.json MEMBERS.md
+          git commit -q -m "members list: $(python3 -c "import json;d=json.load(open('members.json'));print(d['count'],'factories,',d['active'],'posting')")"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
