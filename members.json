@@ -1,6 +1,6 @@
 {
- "at": "2026-12-29 15:23 UTC",
- "kit_version": "1.9.5",
+ "at": "2026-12-29 23:53 UTC",
+ "kit_version": "1.9.6",
  "count": 2,
  "active": 1,
  "members": [
@@ -9,12 +9,12 @@
    "owner": "gulyarens",
    "url": "https://github.com/gulyarens/awakened-rise",
    "kit_version": "1.9.5",
-   "last_post": "2026-12-29T08:28",
-   "posts_7d": 33,
-   "waiting": 45,
+   "last_post": "2026-12-29T18:07",
+   "posts_7d": 34,
+   "waiting": 42,
    "active": true,
    "signed_in": "2026-12-28",
-   "up_to_date": true
+   "up_to_date": false
   },
   {
    "repo": "kamaycampos/my-factory",
@@ -26,7 +26,7 @@
    "waiting": 3,
    "active": false,
    "signed_in": "2026-12-28",
-   "up_to_date": true
+   "up_to_date": false
   }
  ]
 }
