@@ -3,13 +3,13 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "0b1a25961e05d6b5d805a2ac94801495000daaab",
+   "sha": "cb0ed5fe6822c878b26fb251a2174300a3a9b32c",
    "since": "2026-12-27"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "0ab0ab7b57faee6781f33472d71751dd8b3ee29e",
+   "sha": "991a7cf406fad4867397a0d0516351f7383cf0cd",
    "since": "2026-12-27"
   }
  ],
@@ -52,6 +52,8 @@
   "factory/pipeline/kt_batch_build.py",
   "tiktok_stats.py"
  ],
- "last_run": "2026-12-30T16:08Z",
- "last_applied": []
+ "last_run": "2026-12-30T22:07Z",
+ "last_applied": [
+  "kt 6f25d61fc4 queue: a plan pulled mid-build never stops the other clips"
+ ]
 }
