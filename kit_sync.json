@@ -26,18 +26,7 @@
   "75605d3",
   "a54a9a4"
  ],
- "pending": [
-  {
-   "repo": "kt",
-   "sha": "f8041c2ef5",
-   "subject": "post: Instagram retry waits up to 8 min and tries up to 3 times (KT_HOW14/02 timed out at 3 min twice)",
-   "files": [
-    "engine/poster.py",
-    "run_once.py"
-   ],
-   "why": "error: patch failed: engine/poster.py:1141"
-  }
- ],
+ "pending": [],
  "whole": [
   "factory/hook_spoken.py",
   "factory/hot_topics.py",
