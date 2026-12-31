@@ -1,0 +1,24 @@
+# Do the endings of planned clips stand? Manual, reads only: nothing is built, queued or posted.
+name: ending check
+on:
+  workflow_dispatch:
+    inputs:
+      plans: {description: "plan names, space between", required: true}
+env:
+  FACTORY_KEY: ${{ secrets.FACTORY_KEY }}
+  TRANSCRIPT_KEY: ${{ secrets.TRANSCRIPT_KEY }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  check:
+    if: github.repository != 'kamaycampos/affiliate-factory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/wcache, key: whisper-2ca53bb-small-en-v2-portable }
+      - run: bash factory/setup.sh
+      - env: { PLANS: "${{ inputs.plans }}" }
+        run: python factory/ending_report.py "$PLANS"

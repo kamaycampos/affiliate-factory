@@ -1,0 +1,5 @@
+{
+ "_help": "Moving-words style with matching footage (factory/style_auto.py). live false = your clips look exactly as they do now. Tell your Claude: sync style. recipe = a look from factory/looks/ or your own my_brand/looks/; a list of names takes turns.",
+ "live": false,
+ "recipe": "sync"
+}

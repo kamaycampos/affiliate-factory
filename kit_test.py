@@ -59,6 +59,12 @@ def main():
     known = {"./engine_sync.py", "./kit_sync.py", "./kit_test.py", "./shared/kt_lock.py"}
     leaks = [l for l in out.split() if l not in known]
     check("no live account's repo or key inside the code", not leaks, " ".join(leaks))
+    # 7. the look nobody asked for never appears; asked for without keys, the clip keeps its own look (kit 1.11.0)
+    code, out = run([sys.executable, "factory/test_looks.py"], fresh)
+    check("looks and clip gates", code == 0, out)
+    # 8. the kit's own changes still fit the files it copies whole from the live accounts
+    code, out = run(["git", "apply", "-R", "--check", os.path.join(HERE, "kit_sync", "patches", "factory__pipeline__kt_batch_build.py.patch")], HERE)
+    check("ending and voice gates are in the build", code == 0, out)
     shutil.rmtree(t, ignore_errors=True)
     print("ALL PASS" if not FAIL else f"{len(FAIL)} FAILED: {', '.join(FAIL)}")
     return 1 if FAIL else 0

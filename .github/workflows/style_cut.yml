@@ -1,0 +1,52 @@
+# ONE PRIVATE SAMPLE of a look: a moment of an episode + its word timings, and, with a headline, the finished sample.
+# Started by hand only; never queued, never posted. The files are under the run's "cut" download for 3 days.
+name: style cut
+on:
+  workflow_dispatch:
+    inputs:
+      vid: {required: true, description: "episode, like v7ens12"}
+      t_in: {required: true}
+      t_out: {required: true}
+      hook: {required: false, description: "HEADLINE LINE 1|LINE 2 = also make the sample"}
+      look: {required: false, default: "sync", description: "a look from factory/looks or my_brand/looks"}
+permissions:
+  contents: write
+env:
+  FACTORY_KEY: ${{ secrets.FACTORY_KEY }}
+  TRANSCRIPT_KEY: ${{ secrets.TRANSCRIPT_KEY }}
+  GH_TOKEN: ${{ github.token }}
+  KEVIN_TOOLS: "1"
+jobs:
+  cut:
+    if: github.repository != 'kamaycampos/affiliate-factory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/wcache, key: whisper-2ca53bb-small-en-v2-portable }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/torch\n~/.cache/pip", key: align-torch-2.8.0-w2v2-base-960h }
+      - run: bash factory/setup.sh
+      - name: The moment and its words
+        env: { VID: "${{ inputs.vid }}", A: "${{ inputs.t_in }}", B: "${{ inputs.t_out }}" }
+        run: python factory/style_cut.py "$VID" "$A" "$B"
+      - name: The sample
+        if: inputs.hook != ''
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GHP_URL: ${{ secrets.GHP_URL }}
+          GHP_KEY: ${{ secrets.GHP_KEY }}
+          VID: ${{ inputs.vid }}
+          A: ${{ inputs.t_in }}
+          B: ${{ inputs.t_out }}
+          HOOK: ${{ inputs.hook }}
+          LOOK: ${{ inputs.look }}
+        run: |
+          src=$(find ~/Kamay /tmp -name "$VID.mp4" -size +1M 2>/dev/null | head -1); echo "source: $src"
+          python factory/style_auto.py "$src" "$A" "$B" /tmp/cut/sync.mp4 "$HOOK" "$LOOK" && cp /tmp/sync/sync/spec.json /tmp/cut/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cut, path: /tmp/cut, retention-days: 3 }

@@ -8,7 +8,8 @@ queued from here, so parallel shards never fight over the manifest.
 
     python factory/build_shard.py <plan> <shard>
 """
-import glob, json, os, shutil, sys
+import glob, json, os, shutil, sys, time
+T0 = time.time()
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.expanduser("~/Kamay"))
@@ -84,6 +85,14 @@ else:
         hits = [f for f in glob.glob(os.path.join(bdir, f"*_{c['slug']}_*s.mp4")) if "__" not in os.path.basename(f)]
         if not hits:
             continue                                # failed a gate (moved to _failed) or dropped
+        # A LOOK THE MEMBER ASKED FOR (30 Dec 2026, Yaren's sync look): the checked clip made again in it, checked again; any
+        # doubt keeps it as it is. Never started late: this server has 2 hours, and the checked clips must get out.
+        import style_auto
+        look = style_auto.wanted(c, p)
+        if look and time.time() - T0 > 65 * 60:
+            print(f"SYNC LOOK KEPT OFF {os.path.basename(hits[0])}: too little time left on this server", flush=True)
+        elif look:
+            style_auto.upgrade(hits[0], mp4, c, f"{key}_{c['slug']}", look)
         result["clips"].append(c)
         for f in glob.glob(os.path.join(bdir, os.path.basename(hits[0])[:-4] + "*")):
             shutil.copy(f, out)

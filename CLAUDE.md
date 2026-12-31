@@ -125,6 +125,14 @@ Their clips' look lives in `my_brand/style.json`. It covers:
 
 Turn what they describe ("calmer", "cyan like my brand", "no capitals") into values, show the change in one line, commit and push. Every clip built after that uses it. Remind them that the panel's Style room previews it.
 
+### `sync style`: moving words + footage of what he says (optional, OFF for everyone; kit 1.11.0)
+A second kind of clip: every word appears as Kevin says it, in mixed fonts, and the picture cuts to free footage of the very thing he names. **Never switch it on, or push it, unless they ask for it.** When they do:
+1. **Two free keys, their own.** The picker key (`GHP_KEY`, see `picker key`) and a free Pixabay key: they make the Pixabay account by hand, you start `python3 -u footage_key.py > .footage_key.log 2>&1 &` and open the address in `.key_box_url`. Workflow files must be current: run `python3 kit_update.py` first.
+2. **One private sample.** Actions -> `style cut` -> Run workflow with an episode, start, end and a headline (`LINE 1|LINE 2`) of one of their own clips. Watch it yourself start to finish, then show them. Never posted.
+3. **They say yes, and choose how much:** one clip (`"look": "sync"` on that clip in the plan), one plan (the same line at the top of the plan), or every new clip (`my_brand/sync_look.json` `"live": true`). `"look": "off"` keeps one clip out. Off again = `"live": false`.
+4. **Their own version, by talking:** copy `factory/looks/sync.json` to `my_brand/looks/<name>.json` and change its lines (fonts from `my_brand/fonts/`, colours, sizes, headline boxes / plain / none, movement, pace, black and white with `kevin_saturation` 0). A wrong line is refused by name. Set `"recipe": "<name>"`, or a list of names to take turns. Always make a new sample first.
+What no recipe can change: only his real words, on time, Kevin speaking, a finished ending, free footage. If any check fails, the clip goes out in their normal look and the build log says `SYNC LOOK KEPT OFF` with the reason: tell them that in one line. It uses the same free daily AI allowance as the clip picker; when that is used up the normal look is kept.
+
 ### `teach`: examples they love
 When they share a reel, a hook, a caption or an edit they love, add it to `my_brand/EXAMPLES.md` with what they love about it. Read that page before every `plan` and pull the same levers.
 

@@ -116,8 +116,16 @@ jobs:
         with: { python-version: "3.11" }
       - uses: actions/cache@v4
         with: { path: ~/wcache, key: whisper-2ca53bb-small-en-v2-portable }
+      # setup.sh installs the caption aligner here (kit 1.11.0); this only saves the download each time
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/torch\n~/.cache/pip", key: align-torch-2.8.0-w2v2-base-960h }
+      - uses: actions/cache@v4                    # Pixabay's rule: a footage search is remembered for 24 hours
+        with: { path: ~/.cache/footage_search, key: "footage-${{ github.run_id }}-${{ matrix.plan }}-${{ matrix.shard }}", restore-keys: footage- }
       - run: bash factory/setup.sh
       - name: Render and check this shard
+        env:                                      # only for a look the member switched on (factory/style_auto.py)
+          GHP_URL: ${{ secrets.GHP_URL }}
+          GHP_KEY: ${{ secrets.GHP_KEY }}
         run: python factory/build_shard.py "${{ matrix.plan }}" "${{ matrix.shard }}"
       - uses: actions/upload-artifact@v4
         with:
