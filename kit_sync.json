@@ -36,19 +36,9 @@
     "run_once.py"
    ],
    "why": "error: patch failed: engine/poster.py:1141"
-  },
-  {
-   "repo": "kt",
-   "sha": "whole",
-   "subject": "factory/gh_planner.py: the kit's own change no longer fits",
-   "files": [
-    "factory/gh_planner.py"
-   ],
-   "why": "error: patch failed: factory/gh_planner.py:536\nerror: factory/gh_planner.py: patch does not apply"
   }
  ],
  "whole": [
-  "factory/gh_planner.py",
   "factory/hook_spoken.py",
   "factory/hot_topics.py",
   "factory/kt_lane.py",

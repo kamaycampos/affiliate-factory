@@ -49,6 +49,9 @@ def main():
     for t_ in ("dm/test_dm_reply.py", "dm/test_dm_check.py"):
         code, out = run([sys.executable, t_], fresh)
         check(f"automatic DMs: {t_}", code == 0, out)
+    # 5c. Kamay's 2009-2012 shows and their black and white look stay in his own two factories
+    check("no old-show vault in the kit", not os.path.exists(os.path.join(fresh, "factory", "vault.py")),
+          "factory/vault.py must never ship to members")
     # 6. no live account's name or key leaked into what members receive
     code, out = run(["grep", "-rIl", "-E", "kamaycampos/(kt-machine|wb-factory)|gulyarens|AIza[0-9A-Za-z_-]{30}",
                      "--include=*.py", "."], fresh)
