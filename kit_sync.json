@@ -26,17 +26,7 @@
   "75605d3",
   "a54a9a4"
  ],
- "pending": [
-  {
-   "repo": "kt",
-   "sha": "88f514ced5",
-   "subject": "captions: no clip and no copy ships unless every caption is proven on his voice",
-   "files": [
-    "factory/build_shard.py"
-   ],
-   "why": "error: patch failed: factory/build_shard.py:139"
-  }
- ],
+ "pending": [],
  "whole": [
   "factory/hook_spoken.py",
   "factory/hot_topics.py",
