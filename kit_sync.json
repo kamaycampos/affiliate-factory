@@ -3,13 +3,13 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "3610474221a0038ffd3a2f55ebf010c08bf8846f",
+   "sha": "6ce55b20d8eddcd02ac7b52d97bccace2c3bedef",
    "since": "2026-12-28"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "322d3534ad49c3bf295ecf07d9434d9a6e18bc3e",
+   "sha": "42012feb329b8fa956920a96293bcd57407fe654",
    "since": "2026-12-28"
   }
  ],
@@ -26,7 +26,17 @@
   "75605d3",
   "a54a9a4"
  ],
- "pending": [],
+ "pending": [
+  {
+   "repo": "kt",
+   "sha": "88f514ced5",
+   "subject": "captions: no clip and no copy ships unless every caption is proven on his voice",
+   "files": [
+    "factory/build_shard.py"
+   ],
+   "why": "error: patch failed: factory/build_shard.py:139"
+  }
+ ],
  "whole": [
   "factory/hook_spoken.py",
   "factory/hot_topics.py",
@@ -41,6 +51,6 @@
   "tiktok_stats.py",
   "factory/pipeline/kt_sync_check.py"
  ],
- "last_run": "2026-12-31T12:22Z",
+ "last_run": "2026-12-31T15:33Z",
  "last_applied": []
 }
