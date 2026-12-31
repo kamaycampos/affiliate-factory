@@ -45,6 +45,10 @@ def main():
     shutil.copy(os.path.join(fresh, "kit_sync", "fixture_plan.json"), os.path.join(fresh, "factory", "plans", "ep_fixture.json"))
     code, out = run([sys.executable, "factory/check_plan.py", "factory/plans/ep_fixture.json"], fresh)
     check("plan check refuses a bad hook", "Traceback" not in out and "ends on 'miss'" in out and "PROBLEMS" in out, out)
+    # 5b. the automatic DMs: every silent failure is caught and named (kit 1.9.8)
+    for t_ in ("dm/test_dm_reply.py", "dm/test_dm_check.py"):
+        code, out = run([sys.executable, t_], fresh)
+        check(f"automatic DMs: {t_}", code == 0, out)
     # 6. no live account's name or key leaked into what members receive
     code, out = run(["grep", "-rIl", "-E", "kamaycampos/(kt-machine|wb-factory)|gulyarens|AIza[0-9A-Za-z_-]{30}",
                      "--include=*.py", "."], fresh)

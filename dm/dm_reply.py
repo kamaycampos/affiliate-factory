@@ -166,7 +166,11 @@ def run(dry=False):
     if not link.startswith("https://"):
         print("comment -> DM needs your link: set the OFFER_URL secret")
         return 0
-    text = (os.environ.get("DM_TEXT") or DEFAULT_TEXT).format(link=link, disclosure=DISCLOSURE)
+    # replace, never .format (kit 1.9.8): one stray { in a member's own DM_TEXT stopped every DM. No {link} in it = the link is added.
+    text = os.environ.get("DM_TEXT") or DEFAULT_TEXT
+    if "{link}" not in text and link not in text:
+        text += "\n\n{link}"
+    text = text.replace("{link}", link).replace("{disclosure}", DISCLOSURE)
     if DISCLOSURE not in text:
         text += "\n\n" + DISCLOSURE              # the disclosure is never optional
     kws, d, now = keywords(), load(), datetime.now(timezone.utc)
@@ -273,4 +277,11 @@ def run(dry=False):
 
 
 if __name__ == "__main__":
-    sys.exit(run(dry="--dry" in sys.argv))
+    code = run(dry="--dry" in sys.argv)
+    if "--dry" not in sys.argv:              # IS IT REALLY WORKING? (kit 1.9.8, dm_check.py) - never blocks anything
+        try:
+            import dm_check
+            dm_check.auto(os.environ, sys.modules["__main__"])
+        except Exception as e:
+            print(f"DM check skipped: {type(e).__name__}")
+    sys.exit(code)

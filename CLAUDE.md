@@ -85,8 +85,29 @@ Walk them through `SETUP_POSTING.md` (for Instagram + Facebook follow `SETUP_MET
 - give the Page token `pages_messaging` and `instagram_manage_messages`
 - have them allow message access in Instagram's settings
 - set the variable `DM_AUTO` = `on`
+- run `python3 dm/dm_check.py --cloud` until nothing is red, then `--watch` for the proof. **Never tell the member the DMs are done before that.** Posting working says nothing about DMs: they need other permissions
 
 Then run `python3 dm/dm_reply.py --dry` with their secrets to show which comments would get the link. **Their Meta app must be Live** (App settings → Basic: privacy + data deletion URL = their panel's `legal/privacy.html`, terms = `legal/terms.html`, category Business → Save → Publish; the dashboard must read Live / Publicada): in Development mode Meta shows their Facebook reels only to people with a role on the app, so strangers see nothing. A member set up before kit 1.7.6 who says Facebook gets ~0 views, or types `facebook live`: open developers.facebook.com in their Chrome, check the mode, and switch it with them. First make sure their panel's `docs/legal/privacy.html` exists and covers Instagram and Facebook comments (copies made before 1.7.6 have none or a YouTube-only one, and updates never touch `docs/`): copy the kit's `docs/legal/` from upstream, push, and open the page before giving Meta its address. When at least one platform is set up, have them add the repository **variable** `AUTOPOST` = `on`. Until then the machine is in **Studio mode**: it makes and schedules clips and they post by hand from the board.
+
+### `fix my DMs` (or "nobody gets my DM", or the email "Your automatic DMs are not working")
+Do it yourself, start to finish. Do not explain, do not ask the member to test things one by one.
+1. `python3 kit_update.py`, then `python3 dm/dm_check.py --cloud` (3 minutes). It names each broken thing and its fix.
+2. Do every "you, Claude" fix, then run it again. Repeat until nothing is red. Causes it knows, most common first:
+
+| What it finds | The fix |
+|---|---|
+| DMs switched off | it sets `DM_AUTO` = `on` itself |
+| Key without message or comment permissions (posting still works) | new key with every box ticked, `meta_key.py` (it now refuses an incomplete key) |
+| "Allow access to messages" off | the member, on their phone, 30 seconds. The only thing you ask of them |
+| App still in Development: Instagram shows comments, the factory gets none, no error | set the app Live (SETUP_META.md step 4) |
+| Captions ask for a word the bot does not listen for | the command it prints |
+| No link stored | `gh secret set OFFER_URL` |
+| Key died (password change) | new key, `meta_key.py` |
+| Page linked to another Instagram | link the right one, then a new key |
+| Meta busy | nothing; the next run retries |
+
+3. All green and a comment is still unanswered? Look at its age and account: Meta allows one DM per comment, within 7 days; brand-new or empty test accounts get their comments hidden by Instagram; the member's own account never gets one; the DM can sit under **Message requests**. A viewer refused 3 times is not retried.
+4. Finish with `--watch` and one comment from another account. PROVEN = tell them in one line that it works.
 
 ### `report`: what is working
 Read `state/metrics.json`, `state/tiktok.json`, `state/dms.json` and `factory/MASTERY.md`. Read their money too when they give you the passphrase (`money.py show`). Rank each platform separately. The headline number is **skip rate** on Instagram, where lower is better and the target is under 40%. Say three things: what won, what lost, and what to change next week. If their numbers confirm or contradict a MASTERY pattern, add a dated line to the changelog at the end of `factory/MASTERY.md`. Never rewrite a pattern.
