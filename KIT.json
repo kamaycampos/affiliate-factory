@@ -1,7 +1,8 @@
 {
- "version": "1.11.4",
+ "version": "1.11.5",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.11.5: from the live accounts, installed by itself: newest from the live accounts: kt_sync_check.py",
   "1.11.4: no clip and no copy of a clip ships unless every single caption is proven to be on Kevin's voice; if the timing tool cannot be installed, nothing is built on guesses",
   "1.11.3: newest caption and render engine from the live accounts, installed by itself (kt_render.py); newest from the live accounts: kt_batch_build.py, kt_sync_check.py",
   "1.11.2: from the live accounts, installed by itself: newest from the live accounts: rumble_stock.py",
@@ -48,5 +49,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.11.3"
+ "old_workflows_ok": "1.11.5"
 }
