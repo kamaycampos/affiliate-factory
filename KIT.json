@@ -1,7 +1,8 @@
 {
- "version": "1.9.9",
+ "version": "1.10.0",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.10.0: the DM self-check stays quiet until Instagram + Facebook are connected",
   "1.9.9: from the live accounts, installed by itself: newest from the live accounts: rumble_stock.py",
   "1.9.8: your automatic DMs are now PROVEN, not just switched on. The factory tests them itself every 6 hours (link, word, permissions, reading, sending) and emails you with the exact fix if they ever go silent; a Meta key missing a message permission is refused before it is stored; say \"fix my DMs\" and your Claude does the rest",
   "1.9.7: from the live accounts, installed by itself: queue: a plan pulled mid-build never stops the other clips",
@@ -40,5 +41,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.9.9"
+ "old_workflows_ok": "1.10.0"
 }

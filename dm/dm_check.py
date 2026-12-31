@@ -168,7 +168,8 @@ def auto(env, R):
     # OFF ON PURPOSE stays quiet: someone who uses Meta's own rule or ManyChat set DM_AUTO to off, or used the bot before.
     used = bool(whole.get("sent"))
     val = (env.get("DM_AUTO") or "").strip().lower()
-    if val != "on" and (val or used):
+    # A NEW MEMBER WHO HAS NOT CONNECTED META YET is not broken either: no key and no switch = quiet.
+    if val != "on" and (val or used or not env.get("FB_ACCESS_TOKEN")):
         rows, st = [], "off"
     else:
         rows = check(env, R); st = summary(rows)

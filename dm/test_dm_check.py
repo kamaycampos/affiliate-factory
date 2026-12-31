@@ -45,6 +45,11 @@ case("Meta busy is not a fault", [], fail=("conversations", "Read timed out"))
 case("a real viewer was refused", ["real"], dms={"sent": {}, "errors": [{"at": now, "comment": "c", "error": "(#200) permission"}]})
 assert C.summary(case("a real DM went out", [], dms={"sent": {"c": {"sent_at": now}}, "errors": []})) == "proven"
 assert "EAAB" not in C._safe("access_token=EAABsecretsecretsecretsecret bad EAABsecretsecretsecretsecret")
+C.OUT = tempfile.mkdtemp() + "/dms.json"
+for e_, want_ in (({}, "off"), ({"FB_ACCESS_TOKEN": "T", "DM_AUTO": "off"}, "off"), ({"FB_ACCESS_TOKEN": "T"}, "red")):
+    json.dump({"sent": {}}, open(C.OUT, "w")); C.auto(e_, R)
+    assert json.load(open(C.OUT))["health"]["status"] == want_, (e_, want_)
+print("PASS quiet for a member not connected yet, or off on purpose; red when connected and switched off")
 os.environ.update(OK, DM_TEXT="Hi {name} here: {link}")
 import unittest.mock as M
 with M.patch.object(R, "_get", return_value={"data": []}), M.patch.object(R, "save"):
