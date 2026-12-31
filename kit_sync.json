@@ -3,13 +3,13 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "fd59d4a65c512d16749c8b8c92be2ed8b60963a4",
+   "sha": "66f4b03148ae712260ee2c8937e018f5b82b4a92",
    "since": "2026-12-28"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "442708630cc2bd9ea19317659a06905c36c4418f",
+   "sha": "f957fde6f28cea5af1b9361d55b5fda4fd3c41e4",
    "since": "2026-12-28"
   }
  ],
@@ -36,6 +36,15 @@
     "run_once.py"
    ],
    "why": "error: patch failed: engine/poster.py:1141"
+  },
+  {
+   "repo": "kt",
+   "sha": "whole",
+   "subject": "factory/gh_planner.py: the kit's own change no longer fits",
+   "files": [
+    "factory/gh_planner.py"
+   ],
+   "why": "error: patch failed: factory/gh_planner.py:536\nerror: factory/gh_planner.py: patch does not apply"
   }
  ],
  "whole": [
@@ -52,6 +61,6 @@
   "factory/pipeline/kt_batch_build.py",
   "tiktok_stats.py"
  ],
- "last_run": "2026-12-31T02:44Z",
+ "last_run": "2026-12-31T04:06Z",
  "last_applied": []
 }
