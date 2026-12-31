@@ -1,7 +1,8 @@
 {
- "version": "1.10.1",
+ "version": "1.10.2",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.10.2: captions land exactly on Kevin's voice: the factory now installs the exact-timing tool itself, checks every caption against the sound, and never moves a clip already on time",
   "1.10.1: newest caption and render engine from the live accounts, installed by itself (kt_cover.py, kt_render.py)",
   "1.10.0: the DM self-check stays quiet until Instagram + Facebook are connected",
   "1.9.9: from the live accounts, installed by itself: newest from the live accounts: rumble_stock.py",
@@ -42,5 +43,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.10.1"
+ "old_workflows_ok": "1.10.2"
 }
