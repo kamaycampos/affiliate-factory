@@ -54,7 +54,11 @@ def asked_words(root=ROOT):
         rows = json.load(open(os.path.join(root, "state", "manifest.json"))).get("clips", [])
     except (OSError, ValueError, AttributeError):
         return set()
-    return {str(c.get("cta_keyword") or "").strip().upper() for c in rows if c.get("cta_keyword") and not c.get("done")}
+    # only what a viewer can still be answered for: waiting clips and posts of the last 7 days (KT's live test, 31 Dec: old
+    # September words were a false alarm)
+    week = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()[:16]
+    live = lambda c: str(c["posted_at"])[:16] >= week if c.get("posted_at") else not c.get("done")
+    return {str(c.get("cta_keyword") or "").strip().upper() for c in rows if c.get("cta_keyword") and live(c)}
 
 
 def check(env, R, get=None, post=None, root=ROOT):
