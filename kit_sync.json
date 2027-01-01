@@ -3,14 +3,14 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "73014bb00612a290f1d653cbb4f22d45528359d0",
-   "since": "2026-12-28"
+   "sha": "66d14553cc12c23603fceaf1f4d4906988238a9e",
+   "since": "2026-12-29"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "88107913368e112fd4b431dd1a527fc49d97f232",
-   "since": "2026-12-28"
+   "sha": "9bb348f2a86620d56d9d3eaed39a2adae90c0967",
+   "since": "2026-12-29"
   }
  ],
  "allow": [
@@ -41,6 +41,6 @@
   "tiktok_stats.py",
   "factory/pipeline/kt_sync_check.py"
  ],
- "last_run": "2026-12-31T20:56Z",
+ "last_run": "2027-01-01T02:45Z",
  "last_applied": []
 }
