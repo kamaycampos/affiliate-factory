@@ -107,6 +107,12 @@ is_(f"moved past the question: '{got[1]}'", bool(got[1]) and got[1].endswith("ac
 is_(f"an ending with room for the fade goes first: '{room[1]}'", bool(room[1]) and room[1].endswith("follow here."))
 is_(f"the planner's own closing words win: '{chosen[1]}'", bool(chosen[1]) and chosen[1].endswith("act on it."))
 is_(f"an ending one listener hears going on comes last: '{half[1]}'", bool(half[1]) and half[1].endswith("act on it."))
+# a whole sentence he says fast stands; half a sentence never does (1.11.6)
+_w = E.unfinished("like the Earth herself.", "We need to follow", .04)
+is_("a whole sentence said fast stands when both listeners hear it end", E.fast_talk(_w, "herself.", True) and not E.fast_talk(_w, "herself.", False))
+is_("so does one the planner chose, heard by one listener", E.fast_talk(_w, "herself", True, True))
+is_("a sentence that goes on never gets that pass", not E.fast_talk(E.unfinished("happens to you.", "whatever external", .04), "you.", True, True)
+    and not E.fast_talk(E.unfinished("secrets of how to use", "the mind", .04), "use", False, True))
 # a shot with readable writing never passes, whatever the AI's yes says
 is_("a book title refuses the shot", not A.passed({"ok": True, "text": "OBRA ANTUMA"})[0])
 is_("a shot nobody read is refused", not A.passed({"ok": True})[0])
