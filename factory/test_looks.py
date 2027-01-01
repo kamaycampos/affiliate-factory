@@ -141,6 +141,13 @@ is_("Kevin all through passes", V.judge([.7] * 30)[0])
 is_("a guest opening is refused", not V.judge([.1, .1] + [.7] * 28)[0])
 is_("a guest talking 10 s is refused", not V.judge([.7] * 60 + [.1] * 7 + [.7] * 20)[0])
 src = open(os.path.join(HERE, "pipeline", "kt_batch_build.py")).read(); setup = open(os.path.join(HERE, "setup.sh")).read()
+jet = [.45, .62, .66, .49, .54, .61, .48, .58, .44, .56, .46, .6, .45, .49, .57]
+_r = (V.voice_line, V.on_camera); V.voice_line = lambda f: jet; V.on_camera = lambda f: True
+is_("Kevin in a noisy room passes when his face is on screen", V.check("x")[0])
+V.on_camera = lambda f: False
+is_("the same voice without his face does not", not V.check("x")[0])
+V.voice_line = lambda f: [.3] * 30; V.on_camera = lambda f: True
+is_("a guest talking over his face is still refused", not V.check("x")[0]); V.voice_line, V.on_camera = _r
 is_("both Kevin checks run, face and voice (one guest's voice alone passes)", "kevin_share(mp4)" in src and "kt_kevin.check(mp4)" in src
     and all(f in setup for f in ("kevin_face_refs.npy", "kevin_voice_ref.npy", "sface.onnx", "kevin_spk.onnx")))
 print("ALL OK" if not bad else f"{len(bad)} FAILED")
